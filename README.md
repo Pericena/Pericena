@@ -64,11 +64,7 @@ linkedin  : https://www.linkedin.com/in/pericena
 |  **Ecotrash**                     | Project focused on environmental sustainability and waste management    | [View Project](https://github.com/Pericena/Ecotrash)|
 
 
-## GitHub Analytics
 
-[![GitHub Streak](https://streak-stats.demolab.com?user=Pericena&theme=tokyonight&mode=weekly)](https://git.io/streak-stats)
-![GitHub stats](https://github-readme-stats-sigma-five.vercel.app/api?username=Pericena&show_icons=true&theme=tokyonight)<br/>
-[![Top Langs](https://github-readme-stats-sigma-five.vercel.app/api/top-langs/?username=Pericena&theme=tokyonight)](https://github.com/anuraghazra/github-readme-stats)
 
 
 ### Visitors
