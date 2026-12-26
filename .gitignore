@@ -1,0 +1,4 @@
+# Documentos con datos personales (CV): nunca publicar
+*.pdf
+
+__pycache__/
