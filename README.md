@@ -2,7 +2,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 300px)" srcset="assets/profile-mobile-dark.svg">
   <source media="(max-width: 300px)" srcset="assets/profile-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg">
-  <img src="assets/profile-light.svg" width="80%" alt="Luishiño Pericena Choque, Cybersecurity Specialist y Application Security, Santa Cruz, Bolivia.">
+  <img src="assets/profile-light.svg" width="1200" height="350" alt="Luishiño Pericena Choque, Cybersecurity Specialist y Application Security, Santa Cruz, Bolivia.">
 </picture>
 
 <p align="center">
