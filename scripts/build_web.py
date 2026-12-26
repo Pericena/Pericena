@@ -274,20 +274,61 @@ COMMUNITY = [
     ("bxl-microsoft", "Microsoft Group Santa Cruz", "Voluntario", "Volunteer", "2026"),
 ]
 
+# Commits: (mios, totales) y lenguajes en %. Tomados de la API de GitHub (diciembre 2026).
+REPOS = {
+    "puls3": (59, 403, "Dart:74,PL/pgSQL:10,TypeScript:7,Rust:5"),
+    "zip0": (4, 113, "TypeScript:85,CSS:11,JavaScript:2,Solidity:2"),
+    "otterpot": (12, 114, "TypeScript:85,Rust:7,Solidity:4,Shell:2"),
+    "kalea": (2, 99, "TypeScript:65,Rust:13,Astro:12,HTML:4"),
+    "stellar-elite": (4, 4, "Python:70,Rust:17,HTML:10,Shell:3"),
+    "aws-lab": (11, 11, "Shell:73,HTML:16,Python:12"),
+    "portscanner": (19, 21, "HTML:73,Python:24,Dockerfile:3"),
+    "ciclopeclic": (23, 23, "HTML:95,Python:5"),
+    "dappdoctor": (3, 55, "TypeScript:99,CSS:1"),
+    "pulse": (4, 31, "TypeScript:98,JavaScript:2"),
+    "hermes": (2, 40, "JavaScript:51,TypeScript:33,CSS:6,Shell:5"),
+    "agroclima": (13, 13, "TypeScript:60,HTML:17,CSS:12,Python:10"),
+    "shoe": (8, 8, "Jupyter Notebook:56,Python:34,JavaScript:9,CSS:1"),
+    "zerowidth": (14, 14, "TypeScript:85,JavaScript:9,HTML:4,CSS:1"),
+}
+
+# Capturas adicionales para el carrusel de cada ficha
+EXTRA_IMAGES = {
+    "portscanner": [RAW + "PortScanner/main/screencapture/screencapture-127-0-0-1-5200-scan-2024-12-29-19_33_20.png"],
+    "ciclopeclic": [RAW + "CiclopeClic/main/img/screencapture/screencapture-2.png"],
+    "aws-lab": [RAW + "aws_builder/HEAD/cloud_security_lab/docs/kiro-audit-sequence.svg"],
+}
+
+# Habilidades, en el mismo orden que el CV
 SKILLS = [
-    ("bx-shield-quarter", "Defensive Security & SecOps", ["SOC", "Incident analysis", "Vulnerability management", "Wireshark"]),
-    ("bx-bug", "Application, Web & API Security", ["Burp Suite", "OWASP ZAP", "SQLmap", "Nikto", "Nmap"]),
-    ("bx-cloud", "Cloud Security & DevSecOps", ["AWS", "Google Cloud", "Docker", "CI/CD", "Linux"]),
-    ("bx-check-shield", "GRC & Risk", ["SOX", "NIST CSF", "BIA", "Audit"]),
-    ("bx-code-alt", "Development & Automation", ["Python", "TypeScript", "PowerShell", "Flask", "PHP", "C#"]),
-    ("bx-cube-alt", "Blockchain & Web3", ["Stellar", "Soroban", "Solidity", "Arbitrum", "Avalanche"]),
+    ("bx-shield-quarter", "Seguridad Defensiva y SOC", "Defensive Security & SOC",
+     ["Incident analysis", "Vulnerability management", "Monitoring", "Wireshark", "Nmap", "Linux", "Pentesting Web/API", "Ethical Hacking", "Kali Linux", "Burp Suite", "OWASP ZAP", "SQLmap", "Nikto"]),
+    ("bx-check-shield", "GRC y Seguridad de la Información", "GRC & Information Security",
+     ["SOX", "NIST CSF", "BIA", "Risk management", "Audit & compliance"]),
+    ("bx-cloud", "Cloud y DevSecOps", "Cloud & DevSecOps",
+     ["Google Cloud", "AWS", "Cloud Security", "Docker", "CI/CD", "Git", "GitHub", "Linux", "Windows Server", "Virtualization"]),
+    ("bx-bot", "Automatización y QA", "Automation & QA", ["Python", "Bash", "PowerShell", "Selenium"]),
+    ("bx-code-alt", "Desarrollo", "Development",
+     ["Python", "JavaScript", "TypeScript", "PHP", "C#", ".NET", "Node.js", "Flask", "REST APIs"]),
+    ("bx-cube-alt", "Blockchain y Web3", "Blockchain & Web3",
+     ["Solidity", "Smart Contracts", "Ethereum", "Arbitrum", "Avalanche", "Stellar", "HSK", "USDC"]),
+    ("bx-task", "Herramientas y metodologías", "Tools & methods", ["Jira", "Trello", "Figma", "Scrum", "Agile"]),
+]
+
+EDUCATION = [
+    ("bxs-graduation", "En curso", "In progress", "Licenciatura en Ingeniería de Sistemas", "BSc in Systems Engineering", "Universidad Autónoma Gabriel René Moreno (UAGRM)"),
+    ("bx-shield", "En curso", "In progress", "Formación en Ciberseguridad", "Cybersecurity training", "Observatorio Tecnológico, UAGRM"),
+    ("bx-book", "2021", "2021", "Técnico: Perito en Entidades Financieras y Operador de Computadoras", "Technician: Financial Institutions Expert and Computer Operator", "Instituto Técnico Domingo Savio"),
+    ("bxl-tux", "2015", "2015", "Pentesting con Kali Linux 2.0", "Pentesting with Kali Linux 2.0", "The Hacking Project"),
+    ("bx-network-chart", "2016", "2016", "Cableado estructurado, redes y mantenimiento de computadoras", "Structured cabling, networking and computer maintenance", "UAGRM"),
 ]
 
 
-def media(p):
-    if p["image"]:
-        return f'<img src="{p["image"]}" alt="{escape(p["title"])}" loading="lazy">'
-    return f'<div class="placeholder">{bx(p["icon"])}</div>'
+def media(p, image=None):
+    image = image or p["image"]
+    if image:
+        return f'<img src="{image}" alt="{escape(p["title"])}" loading="lazy">'
+    return f'<span class="placeholder">{bx(p["icon"])}</span>'
 
 
 def chips(items):
@@ -298,151 +339,217 @@ def heading(icon, es, en):
     return f'<h2 class="reveal">{bx(icon)} {t(es, en)}</h2>'
 
 
+def carousel(items, kind):
+    """Carrusel deslizable con flechas y contador (lo controla app.js)."""
+    return (f'<div class="carousel {kind} reveal"><div class="track">{items}</div>'
+            f'<div class="controls"><button type="button" data-prev aria-label="Anterior">{bx("bx-chevron-left")}</button>'
+            f'<span class="counter" aria-live="polite"></span>'
+            f'<button type="button" data-next aria-label="Siguiente">{bx("bx-chevron-right")}</button></div></div>')
+
+
+def commit_bar(mine, total, top):
+    return (f'<span class="bar"><span class="all" style="width:{total / top * 100:.1f}%"></span>'
+            f'<span class="own" style="width:{mine / top * 100:.1f}%"></span></span>')
+
+
+def commit_chart():
+    titles = {p["id"]: p["title"] for p in PROJECTS}
+    ranked = sorted(REPOS.items(), key=lambda kv: -kv[1][0])
+    top = max(m for _, (m, _, _) in ranked)
+    rows = "".join(
+        f'<li class="{"more-row" if i >= 6 else ""}"><button type="button" data-open="m-{pid}"><span class="name">{escape(titles[pid].split(":")[0])}</span>'
+        f'<span class="bar"><span class="own" style="width:{mine / top * 100:.1f}%"></span></span><b>{mine}</b></button></li>'
+        for i, (pid, (mine, _, _)) in enumerate(ranked))
+    total = sum(m for m, _, _ in REPOS.values())
+    return (f'<div class="card chart reveal"><h3>{bx("bx-bar-chart-alt-2")} {t("Mis commits por proyecto", "My commits per project")}</h3>'
+            f'<p class="muted">{total} {t("commits míos en estos repositorios · diciembre 2026", "commits of mine in these repositories · December 2026")}</p>'
+            f'<ol>{rows}</ol><button type="button" class="link" data-expand aria-expanded="false">'
+            f'<span class="closed">{t("Ver todos", "Show all")}</span><span class="opened">{t("Ver menos", "Show less")}</span></button></div>')
+
+
 def project_card(p):
-    badge = f'<span class="award">{bx("bx-trophy")} {t(*p["badge"])}</span>' if p["badge"] else ""
-    return (f'<article class="card project reveal" data-cats="{p["cats"]}">'
-            f'<button type="button" data-open="m-{p["id"]}">'
-            f'<figure>{media(p)}{badge}</figure>'
-            f'<div class="body"><h3>{escape(p["title"])}</h3><p>{t(*p["summary"])}</p>'
-            f'<ul class="chips">{chips(p["stack"][:3])}</ul>'
-            f'<span class="more">{t("Ver detalle", "View details")} {bx("bx-right-arrow-alt")}</span></div></button></article>')
+    badge = f'<span class="award" title="{escape(p["badge"][0])}">{bx("bxs-trophy")}</span>' if p["badge"] else ""
+    commits = f'<span class="commits">{bx("bx-git-commit")} {REPOS[p["id"]][0]} commits</span>' if p["id"] in REPOS else ""
+    return (f'<article class="card project" data-cats="{p["cats"]}">'
+            f'<button type="button" data-open="m-{p["id"]}"><span class="thumb">{media(p)}{badge}</span>'
+            f'<span class="info"><span class="title">{escape(p["title"])}</span><span class="summary">{t(*p["summary"])}</span>'
+            f'<span class="meta"><span>{escape(" · ".join(p["stack"][:2]))}</span>{commits}</span></span></button></article>')
 
 
 def project_modal(p):
     features = "".join(f"<li>{t(*f)}</li>" for f in p["features"])
     links = "".join(link(*x) for x in p["links"])
-    badge = f'<p class="award inline">{bx("bx-trophy")} {t(*p["badge"])}</p>' if p["badge"] else ""
+    badge = f'<p class="trophy">{bx("bxs-trophy")} {t(*p["badge"])}</p>' if p["badge"] else ""
+    images = [p["image"], *EXTRA_IMAGES.get(p["id"], [])]
+    if len(images) > 1:
+        shots = carousel("".join(f"<figure>{media(p, i)}</figure>" for i in images), "shots")
+    else:
+        shots = f"<figure>{media(p)}</figure>"
+    stats = ""
+    if p["id"] in REPOS:
+        mine, total, langs = REPOS[p["id"]]
+        bars = "".join(
+            f'<li><span>{escape(n)}</span><span class="bar"><span class="own" style="width:{v}%"></span></span><b>{v}%</b></li>'
+            for n, v in (x.split(":") for x in langs.split(",")))
+        stats = (f'<h4>{t("Actividad en el repositorio", "Repository activity")}</h4>'
+                 f'<p><b>{mine}</b> {t("commits míos de", "of my commits out of")} <b>{total}</b></p>{commit_bar(mine, total, total)}'
+                 f'<h4>{t("Lenguajes del repositorio", "Repository languages")}</h4><ul class="langs">{bars}</ul>')
     return (f'<dialog id="m-{p["id"]}" aria-labelledby="h-{p["id"]}">'
-            f'<button type="button" class="close" data-close aria-label="Close">{bx("bx-x")}</button>'
-            f'<figure>{media(p)}</figure><div class="body"><h3 id="h-{p["id"]}">{escape(p["title"])}</h3>{badge}'
-            f'<p>{t(*p["summary"])}</p><h4>{t("El problema", "The problem")}</h4><p>{t(*p["problem"])}</p>'
+            f'<button type="button" class="close" data-close aria-label="Close">{bx("bx-x")}</button>{shots}'
+            f'<div class="body"><h3 id="h-{p["id"]}">{escape(p["title"])}</h3>{badge}<p>{t(*p["summary"])}</p>'
+            f'<h4>{t("El problema", "The problem")}</h4><p>{t(*p["problem"])}</p>'
             f'<h4>{t("Qué incluye", "What it includes")}</h4><ul>{features}</ul>'
-            f'<h4>{t("Mi contribución", "My contribution")}</h4><p>{t(*p["role"])}</p>'
-            f'<ul class="chips">{chips(p["stack"])}</ul><div class="actions">{links}</div></div></dialog>')
+            f'<h4>{t("Mi contribución", "My contribution")}</h4><p>{t(*p["role"])}</p>{stats}'
+            f'<h4>{t("Tecnologías", "Tech stack")}</h4><ul class="chips">{chips(p["stack"])}</ul>'
+            f'<div class="actions">{links}</div></div></dialog>')
 
 
 def experience_item(period, es, en, company, metric, bullets, tags):
-    big = f'<div class="metric"><b>{metric[0]}</b>{t(metric[1], metric[2])}</div>' if metric else ""
+    big = f'<p class="metric"><b>{metric[0]}</b> {t(metric[1], metric[2])}</p>' if metric else ""
     items = "".join(f"<li>{t(*b)}</li>" for b in bullets)
+    opened = " open" if metric else ""
     featured = " featured" if metric else ""
-    return (f'<li class="reveal{featured}"><span class="period">{period}</span><div class="card">'
-            f'<h3>{t(es, en)}</h3><p class="company">{bx("bx-buildings")} {escape(company)}</p>'
-            f'{big}<ul>{items}</ul><ul class="chips">{chips(tags)}</ul></div></li>')
+    return (f'<li class="reveal{featured}"><details class="card"{opened}><summary><span class="period">{period}</span>'
+            f'<span class="job">{t(es, en)}</span><span class="company">{escape(company)}</span>{bx("bx-chevron-down")}</summary>'
+            f'<div class="detail">{big}<ul>{items}</ul><ul class="chips">{chips(tags)}</ul></div></details></li>')
 
 
 def build():
     social = "".join(
         f'<a href="{url}" target="_blank" rel="noopener" aria-label="{name}" title="{name}">{bx(icon)}</a>'
         for name, icon, url in SOCIAL)
-    nav = "".join(f'<a href="#{i}">{t(es, en)}</a>' for i, es, en in [
-        ("experience", "Experiencia", "Experience"), ("projects", "Proyectos", "Projects"),
-        ("aws", "AWS", "AWS"), ("blog", "Blog", "Blog"), ("achievements", "Logros", "Awards"),
-        ("community", "Comunidad", "Community"), ("contact", "Contacto", "Contact")])
+    sections = [("about", "bx-user", "Perfil", "Profile"), ("skills", "bx-chip", "Habilidades", "Skills"),
+                ("experience", "bx-briefcase", "Experiencia", "Experience"), ("projects", "bx-grid-alt", "Proyectos", "Projects"),
+                ("certifications", "bx-certification", "Certificados", "Certificates"), ("achievements", "bx-trophy", "Logros", "Awards"),
+                ("education", "bxs-graduation", "Educación", "Education"), ("community", "bx-group", "Liderazgo", "Leadership"),
+                ("publications", "bx-news", "Publicaciones", "Publications"), ("contact", "bx-envelope", "Contacto", "Contact")]
+    nav = "".join(f'<a href="#{i}">{t(es, en)}</a>' for i, _, es, en in sections)
+    sheet = "".join(f'<a href="#{i}">{bx(icon)}{t(es, en)}</a>' for i, icon, es, en in sections)
+    tabs = "".join(f'<a href="#{i}">{bx(icon)}{t(es, en)}</a>' for i, icon, es, en in [
+        ("home", "bx-home-alt", "Inicio", "Home"), ("experience", "bx-briefcase", "Experiencia", "Experience"),
+        ("projects", "bx-grid-alt", "Proyectos", "Projects"), ("achievements", "bx-trophy", "Logros", "Awards")])
     stats = "".join(
-        f'<div class="card reveal"><b data-count="{n}">{n}</b><span>{t(es, en)}</span></div>'
-        for n, es, en in [(35, "controles SOX revisados", "SOX controls reviewed"),
-                          (len(AWARDS), "reconocimientos", "awards"),
-                          (len(CERTS), "certificaciones y cursos", "certifications and courses"),
-                          (94, "repositorios públicos", "public repositories")])
+        f'<div><b data-count="{n}">{n}</b><span>{t(es, en)}</span></div>'
+        for n, es, en in [(35, "controles SOX", "SOX controls"), (len(AWARDS), "premios", "awards"),
+                          (len(CERTS), "certificados", "certificates"), (94, "repositorios", "repositories")])
     skills = "".join(
-        f'<div class="card reveal">{bx(icon)}<h3>{escape(name)}</h3><ul class="chips">{chips(items)}</ul></div>'
-        for icon, name, items in SKILLS)
+        f'<details class="card skill reveal"{" open" if i == 0 else ""}><summary>{bx(icon)}<span>{t(es, en)}</span>'
+        f'<small>{len(items)}</small>{bx("bx-chevron-down")}</summary><ul class="chips">{chips(items)}</ul></details>'
+        for i, (icon, es, en, items) in enumerate(SKILLS))
     filters = "".join(
         f'<button type="button" data-filter="{key}" aria-pressed="{"true" if key == "all" else "false"}">{t(es, en)}</button>'
         for key, es, en in FILTERS)
     posts = "".join(
-        f'<a class="card post reveal" href="{url}" target="_blank" rel="noopener"><figure>'
-        f'<img src="{img}" alt="" loading="lazy"></figure><div class="body"><time>{date}</time>'
-        f'<h3>{t(es, en)}</h3></div></a>' for date, img, url, es, en in POSTS)
+        f'<a class="card post" href="{url}" target="_blank" rel="noopener"><figure><img src="{img}" alt="" loading="lazy"></figure>'
+        f'<span class="body"><time>{date}</time><span>{t(es, en)}</span></span></a>' for date, img, url, es, en in POSTS)
     aws_posts = "".join(
-        f'<a class="row reveal" href="{AWS + slug}" target="_blank" rel="noopener"><span class="week">{t(w_es, w_en)}</span>'
-        f'<span>{t(es, en)}</span>{bx("bx-link-external")}</a>' for w_es, w_en, es, en, slug in AWS_POSTS)
+        f'<a class="card aws" href="{AWS + slug}" target="_blank" rel="noopener">{bx("bxl-aws")}<span class="week">{t(w_es, w_en)}</span>'
+        f'<span>{t(es, en)}</span></a>' for w_es, w_en, es, en, slug in AWS_POSTS)
     place = {1: ("1.er lugar", "1st place"), 2: ("2.º lugar", "2nd place"), 3: ("3.er lugar", "3rd place")}
     awards = "".join(
-        f'<div class="card reveal place-{pos}">{bx("bx-trophy" if pos == 1 else "bx-medal")}<div>'
-        f'<b>{t(*place[pos])} · {year}</b><h3>{escape(name)}</h3><p>{t(es, en)}</p></div></div>'
+        f'<div class="card award-card place-{pos}">{bx("bxs-trophy" if pos == 1 else "bx-medal")}'
+        f'<b>{t(*place[pos])} · {year}</b><h3>{escape(name)}</h3><p>{t(es, en)}</p></div>'
         for year, pos, name, es, en in AWARDS)
+    per_year = sorted({a[0] for a in AWARDS})
+    years = "".join(
+        f'<div><b>{sum(a[0] == y for a in AWARDS)}</b><span class="column" style="height:{sum(a[0] == y for a in AWARDS) * 16}px"></span><span>{y}</span></div>'
+        for y in per_year)
     certs = "".join(
-        f'<li class="reveal">{bx("bx-badge-check")}<span><b>{escape(name)}</b>{escape(issuer)} · {year}</span></li>'
+        f'<li>{bx("bx-badge-check")}<span><b>{escape(name)}</b>{escape(issuer)} · {year}</span></li>'
         for name, issuer, year in CERTS)
+    education = "".join(
+        f'<li class="card reveal">{bx(icon)}<span><small>{t(w_es, w_en)}</small><b>{t(es, en)}</b>{escape(where)}</span></li>'
+        for icon, w_es, w_en, es, en, where in EDUCATION)
     community = "".join(
-        f'<div class="card reveal">{bx(icon)}<h3>{escape(name)}</h3><p>{t(es, en)} · {period}</p></div>'
+        f'<li class="card reveal">{bx(icon)}<span><b>{escape(name)}</b>{t(es, en)} · {period}</span></li>'
         for icon, name, es, en, period in COMMUNITY)
     contact = "".join(link(url, icon, name) for name, icon, url in SOCIAL)
+    raw = RAW + "Pericena/master/assets/"
     desc = "Portafolio de Luishiño Pericena Choque: ciberseguridad, Cloud Security, Web3 y desarrollo."
 
     page = f'''<!doctype html>
 <html lang="es" data-lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Luishiño Pericena · Cybersecurity Portfolio</title>
 <meta name="description" content="{desc}">
 <meta property="og:title" content="Luishiño Pericena · Cybersecurity Portfolio">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="https://pericena.github.io/Pericena/img/luishino.jpg">
 <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
 <header class="top">
   <a class="logo" href="#home">{bx("bx-terminal")} pericena</a>
-  <nav id="menu">{nav}</nav>
+  <nav class="desk">{nav}</nav>
   <div class="tools">
     <button type="button" id="lang" aria-label="Cambiar idioma / Switch language">{bx("bx-globe")} <span lang="es">EN</span><span lang="en">ES</span></button>
     <button type="button" id="theme" aria-label="Tema / Theme">{bx("bx-adjust")}</button>
-    <button type="button" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">{bx("bx-menu")}</button>
   </div>
 </header>
 <main>
 <section id="home" class="hero">
+  <div class="photo reveal"><img src="img/luishino.jpg" width="480" height="600" alt="Luishiño Pericena en AWS Community Day Bolivia"></div>
   <div class="intro reveal">
     <p class="prompt">$ whoami</p>
-    <h1>Luishiño Pericena <em>Choque</em></h1>
-    <p class="role" data-roles-es="Especialista en Ciberseguridad|Application Security|Cloud Security y DevSecOps|Builder en Stellar y Web3" data-roles-en="Cybersecurity Specialist|Application Security|Cloud Security and DevSecOps|Stellar and Web3 Builder">{t("Especialista en Ciberseguridad", "Cybersecurity Specialist")}</p>
-    <p class="lead">{t("Seguridad defensiva, análisis de riesgos y gestión de vulnerabilidades. También construyo en Web3 y comparto lo que aprendo.", "Defensive security, risk analysis and vulnerability management. I also build in Web3 and share what I learn.")}</p>
+    <h1>Luishiño Pericena Choque</h1>
+    <p class="role" data-roles-es="Especialista en Ciberseguridad|Seguridad Defensiva y SOC|SOX, GRC y Cloud Security|Builder en Stellar y Web3" data-roles-en="Cybersecurity Specialist|Defensive Security and SOC|SOX, GRC and Cloud Security|Stellar and Web3 Builder">{t("Especialista en Ciberseguridad", "Cybersecurity Specialist")}</p>
     <p class="place">{bx("bx-map")} Santa Cruz, Bolivia</p>
-    <div class="actions"><a class="btn primary" href="#projects">{bx("bx-grid-alt")} {t("Ver proyectos", "View projects")}</a><a class="btn" href="#experience">{bx("bx-briefcase")} {t("Mi experiencia", "My experience")}</a></div>
+    <div class="actions"><a class="btn primary" href="#projects">{bx("bx-grid-alt")} {t("Proyectos", "Projects")}</a><a class="btn" href="#experience">{bx("bx-briefcase")} {t("Experiencia", "Experience")}</a></div>
     <div class="social">{social}</div>
   </div>
-  <div class="photo reveal"><img src="img/luishino.jpg" width="480" height="600" alt="Luishiño Pericena en AWS Community Day Bolivia"><span>{bx("bxl-aws")} AWS Community Day Bolivia 2026</span></div>
 </section>
-<section class="stats">{stats}</section>
+<section class="stats card reveal">{stats}</section>
+<section id="about">{heading("bx-user", "Perfil profesional", "Professional profile")}
+  <p class="reveal">{t("Especialista en ciberseguridad con enfoque en seguridad defensiva, análisis de riesgos y gestión de vulnerabilidades. Experiencia en revisión y seguimiento de controles SOX, análisis de impacto al negocio (BIA) y aplicación del NIST Cybersecurity Framework en telecomunicaciones.", "Cybersecurity specialist focused on defensive security, risk analysis and vulnerability management. Experience reviewing and tracking SOX controls, business impact analysis (BIA) and applying the NIST Cybersecurity Framework in telecom.")}</p>
+  <p class="reveal">{t("Conocimientos en operaciones de seguridad (SOC), auditoría de sistemas y análisis de incidentes. Uso Python y PowerShell para automatizar, con Cloud Security y DevSecOps.", "Knowledge of security operations (SOC), systems auditing and incident analysis. I use Python and PowerShell for automation, along with Cloud Security and DevSecOps.")}</p>
+  <figure class="terminal reveal">
+    <picture class="only-dark"><source media="(max-width: 600px)" srcset="{raw}profile-mobile-dark.svg"><img src="{raw}profile-dark.svg" alt="neofetch de Pericena" loading="lazy"></picture>
+    <picture class="only-light"><source media="(max-width: 600px)" srcset="{raw}profile-mobile-light.svg"><img src="{raw}profile-light.svg" alt="neofetch de Pericena" loading="lazy"></picture>
+  </figure>
+</section>
+<section id="skills">{heading("bx-chip", "Habilidades técnicas", "Technical skills")}<div class="skills">{skills}</div></section>
 <section id="experience">{heading("bx-briefcase", "Experiencia profesional", "Professional experience")}
   <ol class="timeline">{"".join(experience_item(*x) for x in EXPERIENCE)}</ol>
 </section>
-<section id="skills">{heading("bx-chip", "Áreas de especialidad", "Areas of expertise")}<div class="grid">{skills}</div></section>
-<section id="projects">{heading("bx-grid-alt", "Galería de proyectos", "Project gallery")}
+<section id="projects">{heading("bx-grid-alt", "Proyectos", "Projects")}
+  {commit_chart()}
   <div class="filters reveal">{filters}</div>
-  <div class="gallery">{"".join(project_card(p) for p in PROJECTS)}</div>
+  <div class="gallery" id="gallery">{"".join(project_card(p) for p in PROJECTS)}</div>
+  <nav class="controls pager" id="pager" aria-label="Paginación"></nav>
 </section>
-<section id="aws">{heading("bxl-aws", "AWS Builder Center", "AWS Builder Center")}
-  <p class="reveal">{t("Mi recorrido en el Bootcamp Creadores de Contenido Tech LATAM 2026 (@luishino).", "My journey in the Tech Content Creators Bootcamp LATAM 2026 (@luishino).")}</p>
-  <div class="rows">{aws_posts}</div>
-  <div class="actions reveal">{link("https://builder.aws.com/community/@luishino", "bxl-aws", t("Perfil", "Profile"))}{link(GH + "Pericena/aws_builder", "bxl-github", "aws_builder")}{link("https://youtube.com/shorts/IGdl1ywo50U", "bxl-youtube", "Video")}</div>
+<section id="certifications">{heading("bx-certification", "Certificaciones", "Certifications")}{carousel(f'<ul class="certs">{certs}</ul>', "single")}</section>
+<section id="achievements">{heading("bx-trophy", "CTF, hackathons y reconocimientos", "CTFs, hackathons and awards")}
+  <div class="card years reveal">{years}</div>
+  {carousel(awards, "cards")}
+  <p class="muted reveal">{t("También: competencias Capture The Flag de AGETIC Bolivia (2021 – 2024).", "Also: AGETIC Bolivia Capture The Flag competitions (2021 – 2024).")}</p>
 </section>
-<section id="blog">{heading("bxl-blogger", "Desde mi blog", "From my blog")}<div class="gallery">{posts}</div>
-  <div class="actions reveal">{link(BLOG, "bxl-blogger", t("Ver todo el blog", "Read the whole blog"))}</div>
-</section>
-<section id="achievements">{heading("bx-trophy", "Hackathons y reconocimientos", "Hackathons and awards")}<div class="grid">{awards}</div>
-  <p class="reveal">{t("También: competencias Capture The Flag de AGETIC Bolivia (2021 – 2024).", "Also: AGETIC Bolivia Capture The Flag competitions (2021 – 2024).")}</p>
-</section>
-<section id="certifications">{heading("bx-certification", "Certificaciones y formación", "Certifications and education")}<ul class="certs">{certs}</ul>
-  <p class="reveal">{bx("bx-book")} {t("Ingeniería de Sistemas, UAGRM (en curso) · Técnico, Instituto Domingo Savio (2021).", "Systems Engineering, UAGRM (in progress) · Technician, Instituto Domingo Savio (2021).")}</p>
-</section>
-<section id="community">{heading("bx-group", "Comunidad y liderazgo", "Community and leadership")}
+<section id="education">{heading("bxs-graduation", "Educación", "Education")}<ul class="list">{education}</ul></section>
+<section id="community">{heading("bx-group", "Liderazgo y comunidad", "Leadership and community")}
+  <ul class="list">{community}</ul>
   <figure class="banner reveal"><img src="img/aws-community-day.jpg" width="1200" height="900" alt="AWS Community Day Bolivia 2026" loading="lazy"><figcaption>AWS Community Day Bolivia · 2026</figcaption></figure>
-  <div class="grid">{community}</div>
 </section>
-<section id="contact" class="contact">{heading("bx-envelope-open", "Conectemos", "Let's connect")}
+<section id="publications">{heading("bx-news", "Publicaciones", "Publications")}
+  <h3 class="sub reveal">{bx("bxl-aws")} AWS Builder Center · @luishino</h3>
+  <p class="muted reveal">{t("Bootcamp Creadores de Contenido Tech LATAM 2026.", "Tech Content Creators Bootcamp LATAM 2026.")}</p>
+  {carousel(aws_posts, "cards")}
+  <h3 class="sub reveal">{bx("bxl-blogger")} Blog</h3>
+  {carousel(posts, "cards")}
+  <div class="actions reveal">{link("https://builder.aws.com/community/@luishino", "bxl-aws", "AWS Builder")}{link(BLOG, "bxl-blogger", t("Todo el blog", "Full blog"))}{link("https://youtube.com/shorts/IGdl1ywo50U", "bxl-youtube", "Video")}</div>
+</section>
+<section id="contact" class="contact">{heading("bx-envelope", "Contacto", "Contact")}
   <p class="reveal">{t("¿Tienes una oportunidad o un proyecto? Escríbeme por LinkedIn.", "Have an opportunity or a project? Message me on LinkedIn.")}</p>
   <div class="actions reveal">{contact}</div>
 </section>
 </main>
 <footer>© 2026 Luishiño Pericena Choque</footer>
 <a class="to-top" href="#home" aria-label="Top">{bx("bx-up-arrow-alt")}</a>
+<nav class="tabbar" aria-label="Menú">{tabs}<button type="button" id="more" aria-expanded="false" aria-controls="sheet">{bx("bx-menu")}{t("Más", "More")}</button></nav>
+<dialog id="sheet" aria-label="Menú"><div class="body"><div class="grid-menu">{sheet}</div></div></dialog>
 {"".join(project_modal(p) for p in PROJECTS)}
 </body>
 </html>

@@ -26,16 +26,12 @@ $("#theme").addEventListener("click", () => {
   store.set("theme", root.dataset.theme);
 });
 
-// Menu movil
-const menu = $("#menu");
-const burger = $("#burger");
-function toggleMenu(open) {
-  menu.classList.toggle("open", open);
-  burger.setAttribute("aria-expanded", open);
-  burger.firstElementChild.className = open ? "bx bx-x" : "bx bx-menu";
-}
-burger.addEventListener("click", () => toggleMenu(!menu.classList.contains("open")));
-menu.addEventListener("click", (e) => { if (e.target.closest("a")) toggleMenu(false); });
+// Menu inferior (celular)
+const sheet = $("#sheet");
+const more = $("#more");
+more.addEventListener("click", () => { sheet.showModal(); more.setAttribute("aria-expanded", "true"); });
+sheet.addEventListener("close", () => more.setAttribute("aria-expanded", "false"));
+sheet.addEventListener("click", (e) => { if (e.target === sheet || e.target.closest("a")) sheet.close(); });
 
 // Aparicion al hacer scroll y contadores
 function count(el) {
@@ -62,7 +58,7 @@ if ("IntersectionObserver" in window) {
   // Seccion activa en el menu
   const spy = new IntersectionObserver((entries) => {
     entries.filter((e) => e.isIntersecting).forEach((e) => {
-      $$("#menu a").forEach((a) => a.classList.toggle("active", a.hash === "#" + e.target.id));
+      $$(".desk a, .tabbar a").forEach((a) => a.classList.toggle("active", a.hash === "#" + e.target.id));
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
   $$("main section[id]").forEach((s) => spy.observe(s));
@@ -77,21 +73,99 @@ addEventListener("scroll", () => {
   up.classList.toggle("show", scrollY > 600);
 }, { passive: true });
 
-// Filtros de la galeria
+// Galeria: filtros y paginacion
+const gallery = $("#gallery");
+const pager = $("#pager");
+const cards = $$(".project");
+const phone = matchMedia("(max-width: 700px)");
+let filter = "all";
+let page = 1;
+
+function render() {
+  const size = phone.matches ? 4 : 6;
+  const match = cards.filter((c) => filter === "all" || c.dataset.cats.split(" ").includes(filter));
+  const pages = Math.max(1, Math.ceil(match.length / size));
+  page = Math.min(page, pages);
+  const visible = match.slice((page - 1) * size, page * size);
+  cards.forEach((c) => { c.hidden = !visible.includes(c); });
+  pager.replaceChildren();
+  if (pages < 2) return;
+  const add = (html, target, label) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = html;
+    b.setAttribute("aria-label", label);
+    b.disabled = target < 1 || target > pages;
+    if (label === "Página " + page) b.setAttribute("aria-current", "page");
+    b.addEventListener("click", () => {
+      page = target;
+      render();
+      $(".filters").scrollIntoView({ block: "start" });
+    });
+    pager.append(b);
+  };
+  add('<i class="bx bx-chevron-left"></i>', page - 1, "Anterior");
+  for (let n = 1; n <= pages; n++) add(String(n), n, "Página " + n);
+  add('<i class="bx bx-chevron-right"></i>', page + 1, "Siguiente");
+}
 $$("[data-filter]").forEach((button) => button.addEventListener("click", () => {
-  const filter = button.dataset.filter;
+  filter = button.dataset.filter;
+  page = 1;
   $$("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", b === button));
-  $$(".project").forEach((card) => {
-    const show = filter === "all" || card.dataset.cats.split(" ").includes(filter);
-    card.classList.toggle("hidden", !show);
-    card.classList.remove("pop");
-    if (show) { void card.offsetWidth; card.classList.add("visible", "pop"); }
-  });
+  render();
 }));
+phone.addEventListener("change", render);
+render();
+
+// Carruseles: flechas y contador
+$$(".carousel").forEach((box) => {
+  const track = box.querySelector(".track");
+  const prev = box.querySelector("[data-prev]");
+  const next = box.querySelector("[data-next]");
+  const counter = box.querySelector(".counter");
+  // Las certificaciones se agrupan en paginas de 3 (celular) o 6
+  const certs = track.querySelector(".certs");
+  if (certs) {
+    const items = [...certs.children];
+    const group = () => {
+      const size = phone.matches ? 3 : 6;
+      track.replaceChildren();
+      for (let i = 0; i < items.length; i += size) {
+        const list = document.createElement("ul");
+        list.className = "certs";
+        list.append(...items.slice(i, i + size));
+        track.append(list);
+      }
+    };
+    phone.addEventListener("change", () => { group(); update(); });
+    group();
+  }
+  function update() {
+    const max = track.scrollWidth - track.clientWidth;
+    const step = track.firstElementChild.getBoundingClientRect().width + 10;
+    const perView = Math.max(1, Math.round((track.clientWidth + 10) / step));
+    const total = Math.max(1, Math.ceil(track.children.length / perView));
+    const current = track.scrollLeft >= max - 4 ? total : Math.min(total, Math.round(track.scrollLeft / (step * perView)) + 1);
+    counter.textContent = `${current} / ${total}`;
+    prev.disabled = track.scrollLeft < 4;
+    next.disabled = track.scrollLeft > max - 4;
+  }
+  const move = (direction) => track.scrollBy({ left: direction * (track.clientWidth + 10) });
+  prev.addEventListener("click", () => move(-1));
+  next.addEventListener("click", () => move(1));
+  track.addEventListener("scroll", update, { passive: true });
+  new ResizeObserver(update).observe(track);
+});
+
+// Grafico de commits: ver todos
+$("[data-expand]").addEventListener("click", (e) => {
+  const open = e.currentTarget.closest(".chart").classList.toggle("all-rows");
+  e.currentTarget.setAttribute("aria-expanded", open);
+});
 
 // Detalle de proyecto
 $$("[data-open]").forEach((b) => b.addEventListener("click", () => document.getElementById(b.dataset.open).showModal()));
-$$("dialog").forEach((d) => d.addEventListener("click", (e) => {
+$$("dialog:not(#sheet)").forEach((d) => d.addEventListener("click", (e) => {
   if (e.target === d || e.target.closest("[data-close]")) d.close();
 }));
 
