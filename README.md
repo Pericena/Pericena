@@ -2,7 +2,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/profile-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/profile-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg">
-  <img src="assets/profile-light.svg" width="1200" height="500" alt="Luishiño Pericena Choque, Cybersecurity Specialist y Application Security, Santa Cruz, Bolivia.">
+  <img src="assets/profile-light.svg" width="1500" height="300" alt="Luishiño Pericena Choque, Cybersecurity Specialist y Application Security, Santa Cruz, Bolivia.">
 </picture>
 
 <p align="center">
@@ -72,7 +72,7 @@ LinkedIn   : https://www.linkedin.com/in/lpericena
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/stats-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/stats-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img src="assets/stats-light.svg" width="1200" height="500"  alt="Repositorios por lenguaje y reconocimientos por año">
+  <img src="assets/stats-light.svg" width="1500" height="300" alt="Repositorios por lenguaje y reconocimientos por año">
 </picture>
 
 ### Visitors
