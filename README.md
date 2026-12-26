@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/profile-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/profile-mobile-light.svg">
+  <source media="(max-width: 300px)" srcset="assets/profile-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg">
   <img src="assets/profile-light.svg" width="100%" alt="Luishiño Pericena Choque, Cybersecurity Specialist y Application Security, Santa Cruz, Bolivia.">
 </picture>
