@@ -1,9 +1,31 @@
-<picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/profile-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/profile-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg">
-  <img src="assets/profile-light.svg" height="300" alt="Luishiño Pericena Choque, Cybersecurity Specialist y Application Security, Santa Cruz, Bolivia.">
-</picture>
+<p align="center">
+  <picture>
+    <!-- Mobile: Dark Mode -->
+    <source
+      media="(max-width: 300px) and (prefers-color-scheme: dark)"
+      srcset="assets/profile-mobile-dark.svg"
+    >
+
+    <!-- Mobile: Light Mode -->
+    <source
+      media="(max-width: 300px)"
+      srcset="assets/profile-mobile-light.svg"
+    >
+
+    <!-- Desktop: Dark Mode -->
+    <source
+      media="(prefers-color-scheme: dark)"
+      srcset="assets/profile-dark.svg"
+    >
+
+    <!-- Desktop: Light Mode -->
+    <img
+      src="assets/profile-light.svg"
+      width="100%"
+      alt="Luishiño Pericena Choque | Cybersecurity Specialist, Application Security, Cloud Security & DevSecOps — Santa Cruz, Bolivia."
+    >
+  </picture>
+</p>
 
 <p align="center">
   <a href="https://pericena.github.io/Pericena/"><img src="https://img.shields.io/badge/Portafolio-0A6E70?style=flat-square&logo=googlechrome&logoColor=white" height="24" alt="Portafolio"></a>
