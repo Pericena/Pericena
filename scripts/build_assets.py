@@ -152,9 +152,7 @@ def main():
     for theme, colors in THEMES.items():
         for name, draw in (("banner", banner), ("neofetch", neofetch), ("stats", stats)):
             (ASSETS / f"{name}-{theme}.svg").write_text(draw(colors), encoding="utf-8")
-        docs = ASSETS.parent / "docs"
-        if docs.is_dir():  # la web usa su propia copia del banner
-            (docs / f"banner-{theme}.svg").write_text(banner(colors), encoding="utf-8")
+
 
 
 if __name__ == "__main__":

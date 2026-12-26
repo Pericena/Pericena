@@ -1,421 +1,75 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Luishiño Pericena · Cybersecurity Portfolio</title>
-<meta name="description" content="Portafolio de Luishiño Pericena Choque: ciberseguridad y seguridad de aplicaciones.">
-<style>
-:root{--bg:#fff;--panel:#f6f8fa;--border:#d0d7de;--text:#1f2328;--muted:#59636e;--accent:#0a6e70}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--panel:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#5ec4c0}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main,footer{max-width:960px;margin:0 auto;padding:16px}
-header img{width:100%;height:auto;display:block}
-nav{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--border)}
-nav a{font:600 14px ui-monospace,Consolas,monospace;padding:4px 12px;border:1px solid var(--border);border-radius:6px}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-h2{font-family:ui-monospace,Consolas,monospace;margin-top:48px;border-bottom:1px solid var(--border);scroll-margin-top:72px}
-h2::before{content:"$ ";color:var(--accent)}
-table{display:block;overflow-x:auto;border-collapse:collapse;max-width:100%}
-td,th{border:1px solid var(--border);padding:10px 14px;text-align:left;vertical-align:top}th{background:var(--panel)}
-footer{color:var(--muted);border-top:1px solid var(--border);margin-top:48px;font-size:14px}
-@media(max-width:640px){tr:has(h3) td{display:block;width:100%}}
-</style>
+<meta name="description" content="Portafolio de Luishiño Pericena Choque: ciberseguridad, Cloud Security, Web3 y desarrollo.">
+<meta property="og:title" content="Luishiño Pericena · Cybersecurity Portfolio">
+<meta property="og:description" content="Portafolio de Luishiño Pericena Choque: ciberseguridad, Cloud Security, Web3 y desarrollo.">
+<meta property="og:image" content="https://pericena.github.io/Pericena/img/luishino.jpg">
+<link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
 </head>
 <body>
-<header>
-<picture><source media="(prefers-color-scheme: dark)" srcset="banner-dark.svg"><img src="banner-light.svg" alt="Portafolio de Luishiño Pericena Choque: ciberseguridad y seguridad de aplicaciones."></picture>
-<nav><a href="#about-me">About</a><a href="#featured-projects">Projects</a><a href="#professional-experience">Experience</a><a href="#ctf-achievements">Achievements</a><a href="#certifications-education">Certifications</a><a href="#community-leadership">Community</a><a href="#content-publications">Content</a></nav>
+<div class="progress" aria-hidden="true"></div>
+<header class="top">
+  <a class="logo" href="#home"><i class="bx bx-terminal" aria-hidden="true"></i> pericena</a>
+  <nav id="menu"><a href="#experience"><span lang="es">Experiencia</span><span lang="en">Experience</span></a><a href="#projects"><span lang="es">Proyectos</span><span lang="en">Projects</span></a><a href="#aws"><span lang="es">AWS</span><span lang="en">AWS</span></a><a href="#blog"><span lang="es">Blog</span><span lang="en">Blog</span></a><a href="#achievements"><span lang="es">Logros</span><span lang="en">Awards</span></a><a href="#community"><span lang="es">Comunidad</span><span lang="en">Community</span></a><a href="#contact"><span lang="es">Contacto</span><span lang="en">Contact</span></a></nav>
+  <div class="tools">
+    <button type="button" id="lang" aria-label="Cambiar idioma / Switch language"><i class="bx bx-globe" aria-hidden="true"></i> <span lang="es">EN</span><span lang="en">ES</span></button>
+    <button type="button" id="theme" aria-label="Tema / Theme"><i class="bx bx-adjust" aria-hidden="true"></i></button>
+    <button type="button" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i class="bx bx-menu" aria-hidden="true"></i></button>
+  </div>
 </header>
 <main>
-<h2 id="about-me">About Me</h2>
-<p>Especialista en ciberseguridad con enfoque en <strong>seguridad defensiva, análisis de riesgos y gestión de vulnerabilidades</strong>. He trabajado en el seguimiento de controles SOX, análisis de impacto al negocio (BIA) y evidencias alineadas a NIST CSF en telecomunicaciones, además de pentesting web y móvil y prácticas DevSecOps. Estudio Ingeniería de Sistemas en la UAGRM y comparto lo que aprendo en comunidades tecnológicas.</p>
-<h2 id="areas-of-expertise">Areas of Expertise</h2>
-<table>
-<thead>
-<tr>
-<th>Área</th>
-<th>Práctica y herramientas</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Defensive Security &amp; SecOps</strong></td>
-<td>Análisis de eventos e incidentes, monitoreo, gestión de vulnerabilidades, Wireshark</td>
-</tr>
-<tr>
-<td><strong>Application, Web &amp; API Security</strong></td>
-<td>Pentesting web y API, Burp Suite, OWASP ZAP, SQLmap, Nikto, Nmap</td>
-</tr>
-<tr>
-<td><strong>Cloud Security</strong></td>
-<td>Google Cloud, AWS, hardening de Linux</td>
-</tr>
-<tr>
-<td><strong>DevSecOps</strong></td>
-<td>Docker, CI/CD, Git, GitHub, seguridad en desarrollo y despliegue</td>
-</tr>
-<tr>
-<td><strong>Information Security &amp; Risk</strong></td>
-<td>Controles SOX, NIST CSF, BIA, gestión de riesgos, auditoría y cumplimiento</td>
-</tr>
-<tr>
-<td><strong>Automation &amp; Development</strong></td>
-<td>Python, Bash, PowerShell, Selenium, JavaScript, TypeScript, PHP, C#/.NET, Flask, APIs REST</td>
-</tr>
-<tr>
-<td><strong>Blockchain &amp; Web3</strong></td>
-<td>Solidity, smart contracts, Ethereum, Arbitrum, Avalanche, Stellar</td>
-</tr>
-</tbody>
-</table>
-<h2 id="featured-projects">Featured Projects</h2>
-<table>
-<tbody><tr>
-<td width="50%" valign="top">
-<div class="markdown-heading"><h3 class="heading-element"><a href="https://github.com/Pericena/aws_builder/tree/HEAD/cloud_security_lab">AWS Cloud Security Lab</a></h3><a id="user-content-aws-cloud-security-lab" class="anchor" aria-label="Permalink: AWS Cloud Security Lab" href="#aws-cloud-security-lab"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Auditor de <strong>solo lectura</strong> para servidores Ubuntu/Debian y entornos AWS.</p>
-<p><strong>Problema:</strong> detectar configuraciones que requieren revisión y dejar evidencia verificable.</p>
-<p><strong>Stack:</strong> Python · Shell · AWS</p>
-<p><strong>Contribución:</strong> autor, único contribuidor del repositorio.</p>
-<p><a href="https://builder.aws.com/post/3K5rnbhwmJEiqg0trPPNp3Q90cG_p/ejercicio-semana-3-construyendo-mi-laboratorio-de-cloud-security-en-aws" rel="nofollow">Artículo</a> · <a href="https://youtube.com/shorts/OYOv5CxavpM" rel="nofollow">Video</a></p>
-</td>
-<td width="50%" valign="top">
-<div class="markdown-heading"><h3 class="heading-element"><a href="https://github.com/Pericena/PortScanner">PortScanner</a></h3><a id="user-content-portscanner" class="anchor" aria-label="Permalink: PortScanner" href="#portscanner"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Escaneo de puertos con análisis de resultados asistido por IA.</p>
-<p><strong>Problema:</strong> interpretar los hallazgos de Nmap y generar reportes desde una interfaz web.</p>
-<p><strong>Stack:</strong> Python · Flask · Nmap · OpenAI · Docker</p>
-<p><strong>Contribución:</strong> repositorio propio, con un segundo contribuidor.</p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<div class="markdown-heading"><h3 class="heading-element"><a href="https://github.com/Pericena/CiclopeClic">CiclopeClic</a></h3><a id="user-content-ciclopeclic" class="anchor" aria-label="Permalink: CiclopeClic" href="#ciclopeclic"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Herramienta de concienciación para simulaciones de phishing <strong>autorizadas</strong>.</p>
-<p><strong>Problema:</strong> entrenar a usuarios para reconocer enlaces engañosos.</p>
-<p><strong>Stack:</strong> Python · Flask · HTML</p>
-<p><strong>Contribución:</strong> autor, único contribuidor del repositorio.</p>
-<p><a href="https://lpericena.blogspot.com/2024/02/ciclopeclic-generador-de-enlaces-con-ia.html" rel="nofollow">Artículo</a></p>
-</td>
-<td width="50%" valign="top">
-<div class="markdown-heading"><h3 class="heading-element"><a href="https://github.com/Pericena/shoe_counter_ai">Shoe Counter AI</a></h3><a id="user-content-shoe-counter-ai" class="anchor" aria-label="Permalink: Shoe Counter AI" href="#shoe-counter-ai"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Gestión de una tienda de calzado con conteo por visión por computadora.</p>
-<p><strong>Problema:</strong> controlar el inventario y contar pares a partir de fotos, con revisión humana.</p>
-<p><strong>Stack:</strong> Python · Flask · PostgreSQL · YOLO/ONNX · Docker</p>
-<p><strong>Contribución:</strong> autor. Incluye sesión segura, hash scrypt, CSRF y bloqueo por intentos fallidos.</p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<div class="markdown-heading"><h3 class="heading-element"><a href="https://github.com/Pericena/AgroClimaDecide">AgroClima Santa Cruz</a></h3><a id="user-content-agroclima-santa-cruz" class="anchor" aria-label="Permalink: AgroClima Santa Cruz" href="#agroclima-santa-cruz"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Prototipo de apoyo a decisiones agroclimáticas para soja (Hackathon Regional 2026).</p>
-<p><strong>Problema:</strong> decidir cuándo sembrar, aplicar o cosechar.</p>
-<p><strong>Stack:</strong> TypeScript · React · FastAPI · Leaflet · Firebase</p>
-<p><strong>Contribución:</strong> autor, único contribuidor del repositorio.</p>
-<p><a href="https://pericena.github.io/AgroClimaDecide/" rel="nofollow">Demo</a></p>
-</td>
-<td width="50%" valign="top">
-<div class="markdown-heading"><h3 class="heading-element"><a href="https://github.com/Pericena/zero-width.io">zero-width.io</a></h3><a id="user-content-zero-widthio" class="anchor" aria-label="Permalink: zero-width.io" href="#zero-widthio"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Esteganografía con caracteres invisibles.</p>
-<p><strong>Problema:</strong> ocultar texto dentro de otro texto y entender cómo funciona esta técnica.</p>
-<p><strong>Stack:</strong> TypeScript · React · Tailwind CSS</p>
-<p><strong>Contribución:</strong> autor, único contribuidor del repositorio.</p>
-<p><a href="https://pericena.github.io/zero-width.io/public/" rel="nofollow">Demo</a></p>
-</td>
-</tr>
-</tbody></table>
-<details>
-<summary><b>Más proyectos web</b></summary>
-<table>
-<thead>
-<tr>
-<th>Proyecto</th>
-<th>Descripción</th>
-<th>Enlace</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>CriptoConferencia</td>
-<td>Plataforma para conferencias y charlas de blockchain</td>
-<td><a href="https://criptoconferencia.net/" rel="nofollow">Ver</a></td>
-</tr>
-<tr>
-<td>WTM Santa Cruz</td>
-<td>Sitio de WTM Santa Cruz con React y Tailwind</td>
-<td><a href="https://wtmsantacruz-135e0.web.app/" rel="nofollow">Ver</a></td>
-</tr>
-<tr>
-<td>NASA Space Apps SCZ</td>
-<td>Plataforma del hackathon NASA Space Apps 2025</td>
-<td><a href="https://spaceappssantacruz.web.app/" rel="nofollow">Ver</a></td>
-</tr>
-<tr>
-<td>TalentRise</td>
-<td>Búsqueda de talento en Web3</td>
-<td><a href="https://talentrise-io.vercel.app/talento" rel="nofollow">Ver</a></td>
-</tr>
-<tr>
-<td>Comet Coders</td>
-<td>Proyecto de realidad aumentada, NASA Space Apps Santa Cruz</td>
-<td><a href="https://small-talk-894ef.web.app/" rel="nofollow">Ver</a></td>
-</tr>
-<tr>
-<td>Ecotrash</td>
-<td>Monitoreo de residuos con Arduino, Python y Flask</td>
-<td><a href="https://github.com/Pericena/Ecotrash">Repositorio</a></td>
-</tr>
-</tbody>
-</table>
-</details>
-<h2 id="professional-experience">Professional Experience</h2>
-<table>
-<thead>
-<tr>
-<th>Periodo</th>
-<th>Rol</th>
-<th>Trabajo realizado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>2026</strong></td>
-<td>
-<strong>Pentesting Web</strong><br>BBConf · Proyecto temporal, remoto</td>
-<td>Evaluación de seguridad de una plataforma web, validación controlada de hallazgos y reporte técnico.</td>
-</tr>
-<tr>
-<td><strong>2026</strong></td>
-<td>
-<strong>Pentesting Web y Móvil</strong><br>Nexo · Proyecto temporal, híbrido</td>
-<td>Pruebas en aplicaciones y servicios expuestos, con recomendaciones de mitigación.</td>
-</tr>
-<tr>
-<td><strong>2025 – 2026</strong></td>
-<td>
-<strong>Seguridad de la Información</strong><br>Tigo Bolivia</td>
-<td>Seguimiento de más de 35 controles SOX, participación en 4 BIA, evidencias NIST CSF y automatización con Python, Bash y PowerShell.</td>
-</tr>
-<tr>
-<td><strong>2024 – 2025</strong></td>
-<td>
-<strong>DevOps / Security Engineer</strong><br>Ágora Soluciones S.A.</td>
-<td>Despliegues automatizados con Python, contenedores Docker en producción y prácticas DevSecOps.</td>
-</tr>
-<tr>
-<td><strong>2024</strong></td>
-<td>
-<strong>Frontend Developer</strong><br>Locoto S.A. · 6 meses, remoto</td>
-<td>Módulos web con Astro y Tailwind CSS a partir de diseños en Figma.</td>
-</tr>
-<tr>
-<td><strong>2022</strong></td>
-<td>
-<strong>Desarrollador Frontend</strong><br>AIESEC en Bolivia</td>
-<td>Interfaces web con PHP, Laravel y Bootstrap.</td>
-</tr>
-<tr>
-<td><strong>2016 – 2017</strong></td>
-<td>
-<strong>Web Developer</strong><br>Sinapsis Digital</td>
-<td>Desarrollo y administración de sitios WordPress.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="ctf-achievements">CTF &amp; Achievements</h2>
-<table>
-<thead>
-<tr>
-<th>Año</th>
-<th>Resultado</th>
-<th>Competencia · Proyecto</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>2026</td>
-<td>🥇 Primer lugar</td>
-<td>Hack Royale: The Ultimate AI CTF</td>
-</tr>
-<tr>
-<td>2026</td>
-<td>🥇 Primer lugar</td>
-<td>Buildathon Cursor Wallbit · agente de IA para criptomonedas</td>
-</tr>
-<tr>
-<td>2026</td>
-<td>🥈 Segundo lugar</td>
-<td>Hackathon Ethereum Lima · OtterPot</td>
-</tr>
-<tr>
-<td>2026</td>
-<td>🥉 Tercer lugar y bounty de Avalanche</td>
-<td>Hackathon Ethereum Bolivia · Zip-0</td>
-</tr>
-<tr>
-<td>2023</td>
-<td>🥇 Primer lugar</td>
-<td>Hackathon UPB · VR Space Mission</td>
-</tr>
-<tr>
-<td>2023</td>
-<td>🥉 Tercer lugar</td>
-<td>HackXperience UNIFRANZ · SysFusion</td>
-</tr>
-<tr>
-<td>2021</td>
-<td>🥈 Segundo lugar</td>
-<td>Girl Power GP4Tech Hackathon · C-Safe, protección de datos personales</td>
-</tr>
-<tr>
-<td>2021</td>
-<td>🥉 Tercer lugar</td>
-<td>IdentiHack Argentina · Ci-Vi, identidad digital en blockchain</td>
-</tr>
-</tbody>
-</table>
-<p>También participé en competencias Capture The Flag de AGETIC Bolivia (2021 – 2024).</p>
-<h2 id="certifications-education">Certifications &amp; Education</h2>
-<table>
-<thead>
-<tr>
-<th>Certificación o curso</th>
-<th>Emisor</th>
-<th>Año</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Google Cloud Cybersecurity Certificate</td>
-<td>Google</td>
-<td>2026</td>
-</tr>
-<tr>
-<td>Google SecOps Foundation</td>
-<td>Arki1</td>
-<td>2026</td>
-</tr>
-<tr>
-<td>Introduction to Security Principles in Cloud Computing</td>
-<td>Google</td>
-<td>2026</td>
-</tr>
-<tr>
-<td>Google Cloud Computing Foundations</td>
-<td>Google</td>
-<td>2026</td>
-</tr>
-<tr>
-<td>IA Ofensiva/Defensiva</td>
-<td>C1b3rWall</td>
-<td>2026</td>
-</tr>
-<tr>
-<td>Introducción a la Seguridad Cibernética</td>
-<td>Cisco Networking Academy</td>
-<td>2026</td>
-</tr>
-<tr>
-<td>Educador Certificado de Gemini</td>
-<td>Google for Education</td>
-<td>2026</td>
-</tr>
-<tr>
-<td>Cybersecurity Fundamentals</td>
-<td>IBM</td>
-<td>2025</td>
-</tr>
-<tr>
-<td>Autopsy Basics and Hands On Forensics</td>
-<td>BasisTech</td>
-<td>2022</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Educación</strong></p>
-<ul>
-<li>
-<strong>Licenciatura en Ingeniería de Sistemas</strong>, Universidad Autónoma Gabriel René Moreno (en curso). Formación en Ciberseguridad del Observatorio Tecnológico (en curso).</li>
-<li>
-<strong>Técnico</strong>, Instituto Técnico Domingo Savio (2021).</li>
-<li>
-<strong>Formación complementaria:</strong> Pentesting con Kali Linux 2.0, The Hacking Project (2015); redes y hardware, UAGRM (2016).</li>
-</ul>
-<h2 id="community-leadership">Community &amp; Leadership</h2>
-<table>
-<thead>
-<tr>
-<th>Rol</th>
-<th>Comunidad</th>
-<th>Periodo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Fundador y coordinador</strong></td>
-<td>FICCTHack · ciberseguridad, pentesting y CTF</td>
-<td>2024 – actualidad</td>
-</tr>
-<tr>
-<td><strong>Local Lead</strong></td>
-<td>AWS Security User Group Bolivia · laboratorios y charlas</td>
-<td>2026</td>
-</tr>
-<tr>
-<td><strong>Local Lead</strong></td>
-<td>NASA Space Apps Challenge</td>
-<td>2024 – actualidad</td>
-</tr>
-<tr>
-<td><strong>Mentor</strong></td>
-<td>Nos Gusta La Ciencia · desarrollo web</td>
-<td>2021 – actualidad</td>
-</tr>
-<tr>
-<td><strong>Embajador</strong></td>
-<td>Avalanche Team1</td>
-<td>2026</td>
-</tr>
-<tr>
-<td><strong>Embajador</strong></td>
-<td>Stellar</td>
-<td>2026</td>
-</tr>
-<tr>
-<td>Desarrollador web</td>
-<td>GDG Santa Cruz</td>
-<td>2023 – 2026</td>
-</tr>
-<tr>
-<td>Voluntario</td>
-<td>Ethereum Bolivia</td>
-<td>2024 – 2026</td>
-</tr>
-<tr>
-<td>Voluntario</td>
-<td>Microsoft Group Santa Cruz</td>
-<td>2026</td>
-</tr>
-</tbody>
-</table>
-<h2 id="content-publications">Content &amp; Publications</h2>
-<p><strong><a href="https://builder.aws.com/community/@luishino" rel="nofollow">AWS Builder Center · @luishino</a></strong>: mi recorrido en el <a href="https://github.com/Pericena/aws_builder">Bootcamp Creadores de Contenido Tech LATAM 2026</a>.</p>
-<ul>
-<li><a href="https://builder.aws.com/post/3K5rnbhwmJEiqg0trPPNp3Q90cG_p/ejercicio-semana-3-construyendo-mi-laboratorio-de-cloud-security-en-aws" rel="nofollow">Construyendo mi laboratorio de Cloud Security</a></li>
-<li><a href="https://builder.aws.com/post/3K5muxpjM2yvvjJ1ixQuW3A4K2V_p/ejercicio-semana-2-tarea-1-mi-servidor-esta-seguro-primeros-pasos-de-cloud-security-en-aws" rel="nofollow">¿Mi servidor está seguro? Primeros pasos de Cloud Security</a></li>
-<li>
-<a href="https://builder.aws.com/post/3K5eRzsKaTmGqnrz9Z6ihMzSfvW_p/ejercicio-semana-1-de-mi-celular-a-produccion-con-aws" rel="nofollow">De mi celular a producción con AWS</a> · <a href="https://youtube.com/shorts/IGdl1ywo50U" rel="nofollow">video</a>
-</li>
-</ul>
-<p><strong><a href="https://lpericena.blogspot.com" rel="nofollow">Blog · lpericena.blogspot.com</a></strong></p>
-<ul>
-<li><a href="https://lpericena.blogspot.com/2026/09/de-cero-root-mi-primer-laboratorio-en.html" rel="nofollow">De cero a root: mi primer laboratorio en Hack The Box con Meow</a></li>
-<li><a href="https://lpericena.blogspot.com/2026/09/build-stellar-elite-construyendo-y.html" rel="nofollow">Construyendo y desplegando un RWA Launchpad en Stellar Testnet</a></li>
-<li><a href="https://lpericena.blogspot.com/2026/09/evento-buildathon-cursor-bolivia-2026.html" rel="nofollow">Evento Buildathon Cursor, Bolivia 2026</a></li>
-</ul>
-
+<section id="home" class="hero">
+  <div class="intro reveal">
+    <p class="prompt">$ whoami</p>
+    <h1>Luishiño Pericena <em>Choque</em></h1>
+    <p class="role" data-roles-es="Especialista en Ciberseguridad|Application Security|Cloud Security y DevSecOps|Builder en Stellar y Web3" data-roles-en="Cybersecurity Specialist|Application Security|Cloud Security and DevSecOps|Stellar and Web3 Builder"><span lang="es">Especialista en Ciberseguridad</span><span lang="en">Cybersecurity Specialist</span></p>
+    <p class="lead"><span lang="es">Seguridad defensiva, análisis de riesgos y gestión de vulnerabilidades. También construyo en Web3 y comparto lo que aprendo.</span><span lang="en">Defensive security, risk analysis and vulnerability management. I also build in Web3 and share what I learn.</span></p>
+    <p class="place"><i class="bx bx-map" aria-hidden="true"></i> Santa Cruz, Bolivia</p>
+    <div class="actions"><a class="btn primary" href="#projects"><i class="bx bx-grid-alt" aria-hidden="true"></i> <span lang="es">Ver proyectos</span><span lang="en">View projects</span></a><a class="btn" href="#experience"><i class="bx bx-briefcase" aria-hidden="true"></i> <span lang="es">Mi experiencia</span><span lang="en">My experience</span></a></div>
+    <div class="social"><a href="https://github.com/Pericena" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="bx bxl-github" aria-hidden="true"></i></a><a href="https://www.linkedin.com/in/lpericena" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="bx bxl-linkedin-square" aria-hidden="true"></i></a><a href="https://lpericena.blogspot.com/" target="_blank" rel="noopener" aria-label="Blogger" title="Blogger"><i class="bx bxl-blogger" aria-hidden="true"></i></a><a href="https://builder.aws.com/community/@luishino" target="_blank" rel="noopener" aria-label="AWS Builder" title="AWS Builder"><i class="bx bxl-aws" aria-hidden="true"></i></a><a href="https://twitter.com/Lpericena" target="_blank" rel="noopener" aria-label="X" title="X"><i class="bx bxl-twitter" aria-hidden="true"></i></a><a href="https://instagram.com/lpericena" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="bx bxl-instagram" aria-hidden="true"></i></a><a href="https://facebook.com/100009309755063" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="bx bxl-facebook-circle" aria-hidden="true"></i></a></div>
+  </div>
+  <div class="photo reveal"><img src="img/luishino.jpg" width="480" height="600" alt="Luishiño Pericena en AWS Community Day Bolivia"><span><i class="bx bxl-aws" aria-hidden="true"></i> AWS Community Day Bolivia 2026</span></div>
+</section>
+<section class="stats"><div class="card reveal"><b data-count="35">35</b><span><span lang="es">controles SOX revisados</span><span lang="en">SOX controls reviewed</span></span></div><div class="card reveal"><b data-count="8">8</b><span><span lang="es">reconocimientos</span><span lang="en">awards</span></span></div><div class="card reveal"><b data-count="9">9</b><span><span lang="es">certificaciones y cursos</span><span lang="en">certifications and courses</span></span></div><div class="card reveal"><b data-count="94">94</b><span><span lang="es">repositorios públicos</span><span lang="en">public repositories</span></span></div></section>
+<section id="experience"><h2 class="reveal"><i class="bx bx-briefcase" aria-hidden="true"></i> <span lang="es">Experiencia profesional</span><span lang="en">Professional experience</span></h2>
+  <ol class="timeline"><li class="reveal"><span class="period">2026</span><div class="card"><h3><span lang="es">Pentesting Web</span><span lang="en">Web Penetration Testing</span></h3><p class="company"><i class="bx bx-buildings" aria-hidden="true"></i> BBConf · Bolivia Blockchain Conference</p><ul><li><span lang="es">Evaluación de seguridad de una plataforma web con pagos y juegos.</span><span lang="en">Security assessment of a web platform with payments and games.</span></li><li><span lang="es">Validación controlada de hallazgos y reporte técnico.</span><span lang="en">Controlled validation of findings and technical reporting.</span></li></ul><ul class="chips"><li>Web Security</li><li>Reporting</li></ul></div></li><li class="reveal"><span class="period">2026</span><div class="card"><h3><span lang="es">Pentesting Web y Móvil</span><span lang="en">Web &amp; Mobile Penetration Testing</span></h3><p class="company"><i class="bx bx-buildings" aria-hidden="true"></i> Nexo · Unidad de Emprendimiento y Tecnología Avanzada</p><ul><li><span lang="es">Pruebas de seguridad en aplicaciones web y móviles y en servicios expuestos.</span><span lang="en">Security testing of web and mobile apps and exposed services.</span></li><li><span lang="es">Recomendaciones técnicas para mitigar riesgos.</span><span lang="en">Technical recommendations to mitigate risks.</span></li></ul><ul class="chips"><li>Web</li><li>Mobile</li><li>Hardening</li></ul></div></li><li class="reveal featured"><span class="period">2025 – 2026</span><div class="card"><h3><span lang="es">Seguridad de la Información</span><span lang="en">Information Security</span></h3><p class="company"><i class="bx bx-buildings" aria-hidden="true"></i> Tigo Bolivia · Telecom</p><div class="metric"><b>35+</b><span lang="es">controles SOX</span><span lang="en">SOX controls</span></div><ul><li><span lang="es">Seguimiento y revisión de más de 35 controles SOX para auditoría.</span><span lang="en">Tracked and reviewed more than 35 SOX controls for audit.</span></li><li><span lang="es">Participación en 4 análisis de impacto al negocio (BIA).</span><span lang="en">Took part in 4 business impact analyses (BIA).</span></li><li><span lang="es">Evidencias alineadas al NIST Cybersecurity Framework.</span><span lang="en">Evidence aligned to the NIST Cybersecurity Framework.</span></li><li><span lang="es">Automatización con Python, Bash y PowerShell.</span><span lang="en">Automation with Python, Bash and PowerShell.</span></li></ul><ul class="chips"><li>SOX</li><li>NIST CSF</li><li>BIA</li><li>Python</li><li>PowerShell</li></ul></div></li><li class="reveal"><span class="period">2024 – 2025</span><div class="card"><h3><span lang="es">DevOps / Security Engineer</span><span lang="en">DevOps / Security Engineer</span></h3><p class="company"><i class="bx bx-buildings" aria-hidden="true"></i> Ágora Soluciones S.A.</p><ul><li><span lang="es">Despliegues automatizados con Python y mejora de procesos DevOps.</span><span lang="en">Automated deployments with Python and improved DevOps processes.</span></li><li><span lang="es">Gestión de contenedores Docker en producción.</span><span lang="en">Managed Docker containers in production.</span></li><li><span lang="es">Seguridad integrada en desarrollo y despliegue (DevSecOps).</span><span lang="en">Built security into development and deployment (DevSecOps).</span></li></ul><ul class="chips"><li>Docker</li><li>CI/CD</li><li>DevSecOps</li></ul></div></li><li class="reveal"><span class="period">2024</span><div class="card"><h3><span lang="es">Frontend Developer</span><span lang="en">Frontend Developer</span></h3><p class="company"><i class="bx bx-buildings" aria-hidden="true"></i> Locoto S.A. · Startup</p><ul><li><span lang="es">Módulos web con Astro y Tailwind CSS a partir de diseños en Figma.</span><span lang="en">Web modules with Astro and Tailwind CSS from Figma designs.</span></li></ul><ul class="chips"><li>Astro</li><li>Tailwind CSS</li><li>Figma</li></ul></div></li><li class="reveal"><span class="period">2016 – 2022</span><div class="card"><h3><span lang="es">Desarrollo web</span><span lang="en">Web development</span></h3><p class="company"><i class="bx bx-buildings" aria-hidden="true"></i> AIESEC en Bolivia · Sinapsis Digital</p><ul><li><span lang="es">Interfaces con PHP, Laravel y Bootstrap (AIESEC, 2022).</span><span lang="en">Interfaces with PHP, Laravel and Bootstrap (AIESEC, 2022).</span></li><li><span lang="es">Sitios WordPress, HTML y CSS (Sinapsis Digital, 2016–2017).</span><span lang="en">WordPress, HTML and CSS sites (Sinapsis Digital, 2016–2017).</span></li></ul><ul class="chips"><li>PHP</li><li>Laravel</li><li>WordPress</li></ul></div></li></ol>
+</section>
+<section id="skills"><h2 class="reveal"><i class="bx bx-chip" aria-hidden="true"></i> <span lang="es">Áreas de especialidad</span><span lang="en">Areas of expertise</span></h2><div class="grid"><div class="card reveal"><i class="bx bx-shield-quarter" aria-hidden="true"></i><h3>Defensive Security &amp; SecOps</h3><ul class="chips"><li>SOC</li><li>Incident analysis</li><li>Vulnerability management</li><li>Wireshark</li></ul></div><div class="card reveal"><i class="bx bx-bug" aria-hidden="true"></i><h3>Application, Web &amp; API Security</h3><ul class="chips"><li>Burp Suite</li><li>OWASP ZAP</li><li>SQLmap</li><li>Nikto</li><li>Nmap</li></ul></div><div class="card reveal"><i class="bx bx-cloud" aria-hidden="true"></i><h3>Cloud Security &amp; DevSecOps</h3><ul class="chips"><li>AWS</li><li>Google Cloud</li><li>Docker</li><li>CI/CD</li><li>Linux</li></ul></div><div class="card reveal"><i class="bx bx-check-shield" aria-hidden="true"></i><h3>GRC &amp; Risk</h3><ul class="chips"><li>SOX</li><li>NIST CSF</li><li>BIA</li><li>Audit</li></ul></div><div class="card reveal"><i class="bx bx-code-alt" aria-hidden="true"></i><h3>Development &amp; Automation</h3><ul class="chips"><li>Python</li><li>TypeScript</li><li>PowerShell</li><li>Flask</li><li>PHP</li><li>C#</li></ul></div><div class="card reveal"><i class="bx bx-cube-alt" aria-hidden="true"></i><h3>Blockchain &amp; Web3</h3><ul class="chips"><li>Stellar</li><li>Soroban</li><li>Solidity</li><li>Arbitrum</li><li>Avalanche</li></ul></div></div></section>
+<section id="projects"><h2 class="reveal"><i class="bx bx-grid-alt" aria-hidden="true"></i> <span lang="es">Galería de proyectos</span><span lang="en">Project gallery</span></h2>
+  <div class="filters reveal"><button type="button" data-filter="all" aria-pressed="true"><span lang="es">Todos</span><span lang="en">All</span></button><button type="button" data-filter="stellar" aria-pressed="false"><span lang="es">Stellar</span><span lang="en">Stellar</span></button><button type="button" data-filter="web3" aria-pressed="false"><span lang="es">Web3</span><span lang="en">Web3</span></button><button type="button" data-filter="security" aria-pressed="false"><span lang="es">Seguridad</span><span lang="en">Security</span></button><button type="button" data-filter="cloud" aria-pressed="false"><span lang="es">Cloud / AWS</span><span lang="en">Cloud / AWS</span></button><button type="button" data-filter="ai" aria-pressed="false"><span lang="es">IA</span><span lang="en">AI</span></button><button type="button" data-filter="web" aria-pressed="false"><span lang="es">Web</span><span lang="en">Web</span></button></div>
+  <div class="gallery"><article class="card project reveal" data-cats="stellar web3 ai"><button type="button" data-open="m-puls3"><figure><img src="img/puls3.jpg" alt="puls3" loading="lazy"></figure><div class="body"><h3>puls3</h3><p><span lang="es">El hub de agentes de IA sobre Stellar: se crean, se descubren y se pagan en USDC.</span><span lang="en">The AI agent hub on Stellar: create agents, find them and pay them in USDC.</span></p><ul class="chips"><li>Stellar</li><li>Soroban</li><li>Rust</li></ul><span class="more"><span lang="es">Ver detalle</span><span lang="en">View details</span> <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></span></div></button></article><article class="card project reveal" data-cats="stellar web3"><button type="button" data-open="m-zip0"><figure><img src="img/zip0.jpg" alt="ZIP-0" loading="lazy"><span class="award"><i class="bx bx-trophy" aria-hidden="true"></i> <span lang="es">3.er lugar + bounty Avalanche · Ethereum Bolivia 2026</span><span lang="en">3rd place + Avalanche bounty · Ethereum Bolivia 2026</span></span></figure><div class="body"><h3>ZIP-0</h3><p><span lang="es">Rieles de liquidación transfronteriza en USDC entre cadenas EVM y Stellar.</span><span lang="en">Cross-border USDC settlement rails between EVM chains and Stellar.</span></p><ul class="chips"><li>Solidity</li><li>TypeScript</li><li>Stellar</li></ul><span class="more"><span lang="es">Ver detalle</span><span lang="en">View details</span> <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></span></div></button></article><article class="card project reveal" data-cats="web3"><button type="button" data-open="m-otterpot"><figure><img src="img/otterpot.jpg" alt="OtterPot" loading="lazy"><span class="award"><i class="bx bx-trophy" aria-hidden="true"></i> <span lang="es">2.º lugar · ETH Lima 2026</span><span lang="en">2nd place · ETH Lima 2026</span></span></figure><div class="body"><h3>OtterPot</h3><p><span lang="es">Retos entre amigos con un pozo compartido que genera rendimiento, dentro de Telegram.</span><span lang="en">Group challenges with a shared yield-bearing prize pool, inside Telegram.</span></p><ul class="chips"><li>Rust</li><li>Stylus</li><li>Arbitrum</li></ul><span class="more"><span lang="es">Ver detalle</span><span lang="en">View details</span> <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></span></div></button></article><article class="card project reveal" data-cats="stellar web3"><button type="button" data-open="m-kalea"><figure><img src="img/kalea.jpg" alt="Kalea" loading="lazy"></figure><div class="body"><h3>Kalea</h3><p><span lang="es">API B2B para convertir moneda local y USDC en Latinoamérica.</span><span lang="en">B2B ramp API between local currency and USDC in Latin America.</span></p><ul class="chips"><li>Stellar</li><li>Soroban</li><li>Rust</li></ul><span class="more"><span lang="es">Ver detalle</span><span lang="en">View details</span> <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></span></div></button></article><article class="card project reveal" data-cats="stellar web3"><button type="button" data-open="m-stellar-elite"><figure><img src="https://blogger.googleusercontent.com/img/a/AVvXsEhXewFtr8ZEv5Xofiz7Y59P_UzRF4Cd-MPAAzXjzMhe1kzxirhBEvTAGIhYBGPBIdWmZFaxJBpS5gwA5JqrWZPuP5_HrGII73lhazpkN5xvcvgfPJUZP8Z6McBeGKhlhEENKrjc3ATt29J0WTTjBf9iTLRZ6V8sCTuS78BiyFwKTp4DSiOfXxRzBkCZ5EU=s1600" alt="Stellar Elite: Event Pass &amp; RWA Launchpad" loading="lazy"></figure><div class="body"><h3>Stellar Elite: Event Pass &amp; RWA Launchpad</h3><p><span lang="es">Smart contracts en Soroban construidos y desplegados en Stellar Testnet.</span><span lang="en">Soroban smart contracts built and deployed on Stellar Testnet.</span></p><ul class="chips"><li>Soroban</li><li>Rust</li><li>Stellar Testnet</li></ul><span class="more"><span lang="es">Ver detalle</span><span lang="en">View details</span> <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></span></div></button></article><article class="card project reveal" data-cats="cloud security"><button type="button" data-open="m-aws-lab"><figure><img src="https://raw.githubusercontent.com/Pericena/aws_builder/HEAD/cloud_security_lab/docs/kiro-aws-audit-flow.svg" alt="AWS Cloud Security Lab" loading="lazy"></figure><div class="body"><h3>AWS Cloud Security Lab</h3><p><span lang="es">Auditor de solo lectura para servidores Ubuntu/Debian y cuentas AWS.</span><span lang="en">Read-only auditor for Ubuntu/Debian servers and AWS accounts.</span></p><ul class="chips"><li>AWS</li><li>Python</li><li>Shell</li></ul><span class="more"><span lang="es">Ver detalle</span><span lang="en">View details</span> <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></span></div></button></article><article class="card project reveal" data-cats="security ai"><button type="button" data-open="m-portscanner"><figure><img src="https://raw.githubusercontent.com/Pericena/PortScanner/main/screencapture/screencapture-127-0-0-1-5200-2024-12-29-19_29_35.png" alt="PortScanner" loading="lazy"></figure><div class="body"><h3>PortScanner</h3><p><span lang="es">Escáner de puertos con análisis de vulnerabilidades asistido por IA.</span><span lang="en">Port scanner with AI-assisted vulnerability analysis.</span></p><ul class="chips"><li>Python</li><li>Flask</li><li>Nmap</li></ul><span class="more"><span lang="es">Ver detalle</span><span lang="en">View details</span> <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></span></div></button></article><article class="card project reveal" data-cats="security ai"><button type="button" data-open="m-ciclopeclic"><figure><img src="https://raw.githubusercontent.com/Pericena/CiclopeClic/main/img/screencapture/screencapture-1.png" alt="CiclopeClic" loading="lazy"></figure><div class="body"><h3>CiclopeClic</h3><p><span lang="es">Concienciación contra phishing para auditorías internas autorizadas.</span><span lang="en">Phishing awareness training for authorized internal audits.</span></p><ul class="chips"><li>Python</li><li>Flask</li><li>HTML</li></ul><span class="more"><span lang="es">Ver detalle</span><span lang="en">View details</span> <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></span></div></button></article><article class="card project reveal" data-cats="web3"><button type="button" data-open="m-dappdoctor"><figure><img src="img/dappdoctor.jpg" alt="DApp Doctor" loading="lazy"></figure><div class="body"><h3>DApp Doctor</h3><p><span lang="es">Diagnóstico de solo lectura de la configuración RPC de una dApp.</span><span lang="en">Read-only diagnosis of a dApp&#x27;s RPC configuration.</span></p><ul class="chips"><li>TypeScript</li><li>JavaScript</li><li>RPC</li></ul><span class="more"><span lang="es">Ver detalle</span><span lang="en">View details</span> <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></span></div></button></article><article class="card project reveal" data-cats="web3 ai"><button type="button" data-open="m-pulse"><figure><img src="img/pulse.jpg" alt="pulse" loading="lazy"></figure><div class="body"><h3>pulse</h3><p><span lang="es">Marketplace para contratar agentes DeFi en BNB Smart Chain.</span><span lang="en">Marketplace to hire DeFi agents on BNB Smart Chain.</span></p><ul class="chips"><li>React</li><li>TypeScript</li><li>BNB Chain</li></ul><span class="more"><span lang="es">Ver detalle</span><span lang="en">View details</span> <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></span></div></button></article><article class="card project reveal" data-cats="ai web3"><button type="button" data-open="m-hermes"><figure><div class="placeholder"><i class="bx bx-conversation" aria-hidden="true"></i></div></figure><div class="body"><h3>Hermes Wallbit</h3><p><span lang="es">Agente conversacional sobre la API de Wallbit que opera previa confirmación humana.</span><span lang="en">Conversational agent on the Wallbit API that trades only after human confirmation.</span></p><ul class="chips"><li>TypeScript</li><li>Cloudflare Workers</li><li>Workers AI</li></ul><span class="more"><span lang="es">Ver detalle</span><span lang="en">View details</span> <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></span></div></button></article><article class="card project reveal" data-cats="ai web"><button type="button" data-open="m-agroclima"><figure><img src="img/agroclima.jpg" alt="AgroClima Santa Cruz" loading="lazy"></figure><div class="body"><h3>AgroClima Santa Cruz</h3><p><span lang="es">Apoyo a decisiones agroclimáticas para productores de soja.</span><span lang="en">Agroclimatic decision support for soybean producers.</span></p><ul class="chips"><li>React</li><li>TypeScript</li><li>FastAPI</li></ul><span class="more"><span lang="es">Ver detalle</span><span lang="en">View details</span> <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></span></div></button></article><article class="card project reveal" data-cats="ai web"><button type="button" data-open="m-shoe"><figure><div class="placeholder"><i class="bx bx-camera" aria-hidden="true"></i></div></figure><div class="body"><h3>Shoe Counter AI</h3><p><span lang="es">Gestión de una tienda de calzado con conteo por visión por computadora.</span><span lang="en">Shoe store management with computer-vision counting.</span></p><ul class="chips"><li>Python</li><li>Flask</li><li>PostgreSQL</li></ul><span class="more"><span lang="es">Ver detalle</span><span lang="en">View details</span> <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></span></div></button></article><article class="card project reveal" data-cats="security web"><button type="button" data-open="m-zerowidth"><figure><img src="img/zerowidth.jpg" alt="zero-width.io" loading="lazy"></figure><div class="body"><h3>zero-width.io</h3><p><span lang="es">Esteganografía con caracteres invisibles.</span><span lang="en">Steganography with invisible characters.</span></p><ul class="chips"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li></ul><span class="more"><span lang="es">Ver detalle</span><span lang="en">View details</span> <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></span></div></button></article><article class="card project reveal" data-cats="web"><button type="button" data-open="m-spaceapps"><figure><img src="img/spaceapps.jpg" alt="NASA Space Apps Santa Cruz" loading="lazy"></figure><div class="body"><h3>NASA Space Apps Santa Cruz</h3><p><span lang="es">Plataforma del hackathon NASA Space Apps en Santa Cruz.</span><span lang="en">Platform for the NASA Space Apps hackathon in Santa Cruz.</span></p><ul class="chips"><li>TypeScript</li><li>Firebase</li></ul><span class="more"><span lang="es">Ver detalle</span><span lang="en">View details</span> <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></span></div></button></article><article class="card project reveal" data-cats="web web3"><button type="button" data-open="m-cripto"><figure><img src="img/cripto.jpg" alt="CriptoConferencia" loading="lazy"></figure><div class="body"><h3>CriptoConferencia</h3><p><span lang="es">Plataforma para conferencias de blockchain y criptomonedas.</span><span lang="en">Platform for blockchain and cryptocurrency conferences.</span></p><ul class="chips"><li>JavaScript</li></ul><span class="more"><span lang="es">Ver detalle</span><span lang="en">View details</span> <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></span></div></button></article></div>
+</section>
+<section id="aws"><h2 class="reveal"><i class="bx bxl-aws" aria-hidden="true"></i> <span lang="es">AWS Builder Center</span><span lang="en">AWS Builder Center</span></h2>
+  <p class="reveal"><span lang="es">Mi recorrido en el Bootcamp Creadores de Contenido Tech LATAM 2026 (@luishino).</span><span lang="en">My journey in the Tech Content Creators Bootcamp LATAM 2026 (@luishino).</span></p>
+  <div class="rows"><a class="row reveal" href="https://builder.aws.com/post/3K5rnbhwmJEiqg0trPPNp3Q90cG_p/ejercicio-semana-3-construyendo-mi-laboratorio-de-cloud-security-en-aws" target="_blank" rel="noopener"><span class="week"><span lang="es">Semana 3</span><span lang="en">Week 3</span></span><span><span lang="es">Construyendo mi laboratorio de Cloud Security</span><span lang="en">Building my Cloud Security lab</span></span><i class="bx bx-link-external" aria-hidden="true"></i></a><a class="row reveal" href="https://builder.aws.com/post/3K5muxpjM2yvvjJ1ixQuW3A4K2V_p/ejercicio-semana-2-tarea-1-mi-servidor-esta-seguro-primeros-pasos-de-cloud-security-en-aws" target="_blank" rel="noopener"><span class="week"><span lang="es">Semana 2</span><span lang="en">Week 2</span></span><span><span lang="es">¿Mi servidor está seguro? Primeros pasos de Cloud Security</span><span lang="en">Is my server secure? First steps in Cloud Security</span></span><i class="bx bx-link-external" aria-hidden="true"></i></a><a class="row reveal" href="https://builder.aws.com/post/3K5eRzsKaTmGqnrz9Z6ihMzSfvW_p/ejercicio-semana-1-de-mi-celular-a-produccion-con-aws" target="_blank" rel="noopener"><span class="week"><span lang="es">Semana 1</span><span lang="en">Week 1</span></span><span><span lang="es">De mi celular a producción con AWS</span><span lang="en">From my phone to production with AWS</span></span><i class="bx bx-link-external" aria-hidden="true"></i></a><a class="row reveal" href="https://builder.aws.com/post/3K5wSJflp4Fa1TwIeIB8ln0Jd9G_p/semana-4-de-aprender-a-compartir-mi-camino-con-aws-y-cloud-security" target="_blank" rel="noopener"><span class="week"><span lang="es">Semana 4</span><span lang="en">Week 4</span></span><span><span lang="es">De aprender a compartir: mi camino con AWS</span><span lang="en">From learning to sharing: my AWS journey</span></span><i class="bx bx-link-external" aria-hidden="true"></i></a><a class="row reveal" href="https://builder.aws.com/post/3ImETfWqEnyRyGiApuBQXUWABrm_p/ejercicio-semana-0-mi-punto-de-partida-con-aws" target="_blank" rel="noopener"><span class="week"><span lang="es">Semana 0</span><span lang="en">Week 0</span></span><span><span lang="es">Mi punto de partida con AWS</span><span lang="en">My starting point with AWS</span></span><i class="bx bx-link-external" aria-hidden="true"></i></a></div>
+  <div class="actions reveal"><a class="btn" href="https://builder.aws.com/community/@luishino" target="_blank" rel="noopener"><i class="bx bxl-aws" aria-hidden="true"></i> <span lang="es">Perfil</span><span lang="en">Profile</span></a><a class="btn" href="https://github.com/Pericena/aws_builder" target="_blank" rel="noopener"><i class="bx bxl-github" aria-hidden="true"></i> aws_builder</a><a class="btn" href="https://youtube.com/shorts/IGdl1ywo50U" target="_blank" rel="noopener"><i class="bx bxl-youtube" aria-hidden="true"></i> Video</a></div>
+</section>
+<section id="blog"><h2 class="reveal"><i class="bx bxl-blogger" aria-hidden="true"></i> <span lang="es">Desde mi blog</span><span lang="en">From my blog</span></h2><div class="gallery"><a class="card post reveal" href="https://lpericena.blogspot.com/2026/09/build-stellar-elite-construyendo-y.html" target="_blank" rel="noopener"><figure><img src="https://blogger.googleusercontent.com/img/a/AVvXsEhXewFtr8ZEv5Xofiz7Y59P_UzRF4Cd-MPAAzXjzMhe1kzxirhBEvTAGIhYBGPBIdWmZFaxJBpS5gwA5JqrWZPuP5_HrGII73lhazpkN5xvcvgfPJUZP8Z6McBeGKhlhEENKrjc3ATt29J0WTTjBf9iTLRZ6V8sCTuS78BiyFwKTp4DSiOfXxRzBkCZ5EU=s1600" alt="" loading="lazy"></figure><div class="body"><time>2026-09-28</time><h3><span lang="es">RWA Launchpad en Stellar Testnet</span><span lang="en">RWA Launchpad on Stellar Testnet</span></h3></div></a><a class="card post reveal" href="https://lpericena.blogspot.com/2026/09/build-stellar-elite-event-pass-en.html" target="_blank" rel="noopener"><figure><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhTZ5WNSGA4vZLSrJ6neR8mTRbggR9ohhzsor8kFuqDBaMbCTAfX09dIThrnd2njY74lm2Dz01SL5tJYL7F4hFjXGZUa0hSudZ6frM0aRAUgi-jpEwMFa81-0qLuevMhoH8UNxBwugMWkfss263aKoqdr0flU9lfqGBq07AxojcjOrGPKF0RgllOswePug/s1600/880b9787-8dd1-4cc0-88bf-b6573c7f70ed.png" alt="" loading="lazy"></figure><div class="body"><time>2026-09-22</time><h3><span lang="es">Event Pass en Stellar: de la idea a Testnet</span><span lang="en">Event Pass on Stellar: from idea to Testnet</span></h3></div></a><a class="card post reveal" href="https://lpericena.blogspot.com/2026/09/evento-buildathon-cursor-bolivia-2026.html" target="_blank" rel="noopener"><figure><img src="https://blogger.googleusercontent.com/img/a/AVvXsEg-C3BH6hWyPr57ANM7k4RUoYwEBprxG2n6XfYb9PfroQJa2QmeDbEXpIZcSQLgxBJ-WoGyVJPlf2uEd2mQ4uZXAR2k4KPGoUu63fcOJ1wxzh_o7rWygT7AcZN23DfBzX7NztpuqvQA5-eb767ZXdHU59zh8f-KjAS8u_XiCTrdGK3YxAcr6woPS91QV74=s1600" alt="" loading="lazy"></figure><div class="body"><time>2026-09-05</time><h3><span lang="es">Buildathon Cursor, Bolivia 2026</span><span lang="en">Cursor Buildathon, Bolivia 2026</span></h3></div></a><a class="card post reveal" href="https://lpericena.blogspot.com/2026/09/de-cero-root-mi-primer-laboratorio-en.html" target="_blank" rel="noopener"><figure><img src="https://blogger.googleusercontent.com/img/a/AVvXsEgk7kbLmkdc3X09MSOo1phbUoaD3gNaymEjSRE4tctGCoVnb83SeoVFxzfdYkNRtTcs4WlacLTkddhA8Hcsh7DnkHcvr65tAwW2SupmG1Aqyd38Ia5uzjfbsaIGm3v1O6DLMCk23Dh98orVSR2t7AJUOp0jKSF62D8bp5j8SFk6Ap6Z6D8zDtSUwxR6NnU=s1600" alt="" loading="lazy"></figure><div class="body"><time>2026-09-02</time><h3><span lang="es">De cero a root: mi primer lab en Hack The Box</span><span lang="en">From zero to root: my first Hack The Box lab</span></h3></div></a><a class="card post reveal" href="https://lpericena.blogspot.com/2026/06/holehe-con-interfaz-web-potenciando.html" target="_blank" rel="noopener"><figure><img src="https://blogger.googleusercontent.com/img/a/AVvXsEhldDI1kMfBkIWldElOpjD2AZayidNiWvfIV8o6684NZXIn6FCEc9B8phYaWMKbhMfiRuDQuVHTIDk6DWy0nIJvJpwKS82XT5s7HgzRdq4KiMFANXFYA9HoRthZ7WBuLhhMTnqhklVp2If5YqhNfL2RrwoRoamIO-32RvvFHQ5g6Bsk_K-Tsd2QgEol_ZM=s16000" alt="" loading="lazy"></figure><div class="body"><time>2026-06-07</time><h3><span lang="es">Holehe con interfaz web</span><span lang="en">Holehe with a web interface</span></h3></div></a><a class="card post reveal" href="https://lpericena.blogspot.com/2026/01/demostracion-de-analisis-de-buckets.html" target="_blank" rel="noopener"><figure><img src="https://blogger.googleusercontent.com/img/a/AVvXsEgVDdat0IK0xt8gE6I15X6vKdX-RLyQlaG8d4eMo2hrkO3NCSUrLO1xcSPGma-V5xD6pNq3EyO1waiZtRaUJ377TizdDPYpRQhj5S27XX_Pltobw820p_mFmXtjCPAixwcD2tcdqnYvpZMStdcHNdJvSrJISAQfV4SGpO5ntbZEfpDfF847u1_U9RdIMRw=s16000" alt="" loading="lazy"></figure><div class="body"><time>2026-01-14</time><h3><span lang="es">Análisis de buckets públicos de AWS S3</span><span lang="en">Analyzing public AWS S3 buckets</span></h3></div></a><a class="card post reveal" href="https://lpericena.blogspot.com/2025/02/extrayendo-una-bandera-desde-una-imagen.html" target="_blank" rel="noopener"><figure><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjUthqBnpZE5KDSxEonfNXPVmAdrfQxhQsnfifwbCPMbH5RmkSWbbF3BIelNZ2lOhaqYE-ga0kCJeiMCEv5cj3b2quK6ZG6GY3pY_aiL_OFM0_7taxG6Eev9EsogG4-i8x6WaF06lH30zTAeX6lKokW9GoK1F3681XR16xuXO-IfO5rE0auCxHZj5RnW0g/s16000/ctf-2024.png" alt="" loading="lazy"></figure><div class="body"><time>2025-02-21</time><h3><span lang="es">CTF AGETIC: una bandera dentro de una imagen</span><span lang="en">AGETIC CTF: a flag inside an image</span></h3></div></a><a class="card post reveal" href="https://lpericena.blogspot.com/2025/01/portscanner-explorando-la-seguridad-con.html" target="_blank" rel="noopener"><figure><img src="https://blogger.googleusercontent.com/img/a/AVvXsEhN8BQFRJUGvvyp2VCn5GF1AEg7XUJGDviZD3ZL64KwZD0nnClKzVX4b3LIOHQIHKPDwHRKUMHBncW83Xnt_j3A-zewPWqdC_6mUFU1i2n5iWoY3LMcPHQjy_yUjwmIfyQmsM2W0oTBPkIazuH3roKKrImIAWTykB-Apy45X19GYl3e2OjFOckbIJa4QAw=s16000" alt="" loading="lazy"></figure><div class="body"><time>2025-01-11</time><h3><span lang="es">PortScanner: seguridad con IA y análisis de puertos</span><span lang="en">PortScanner: AI-powered port analysis</span></h3></div></a></div>
+  <div class="actions reveal"><a class="btn" href="https://lpericena.blogspot.com/" target="_blank" rel="noopener"><i class="bx bxl-blogger" aria-hidden="true"></i> <span lang="es">Ver todo el blog</span><span lang="en">Read the whole blog</span></a></div>
+</section>
+<section id="achievements"><h2 class="reveal"><i class="bx bx-trophy" aria-hidden="true"></i> <span lang="es">Hackathons y reconocimientos</span><span lang="en">Hackathons and awards</span></h2><div class="grid"><div class="card reveal place-1"><i class="bx bx-trophy" aria-hidden="true"></i><div><b><span lang="es">1.er lugar</span><span lang="en">1st place</span> · 2026</b><h3>Hack Royale: The Ultimate AI CTF</h3><p><span lang="es">Ciberseguridad e IA</span><span lang="en">Cybersecurity and AI</span></p></div></div><div class="card reveal place-1"><i class="bx bx-trophy" aria-hidden="true"></i><div><b><span lang="es">1.er lugar</span><span lang="en">1st place</span> · 2026</b><h3>Buildathon Cursor Wallbit</h3><p><span lang="es">Agente de IA para criptomonedas</span><span lang="en">AI agent for crypto</span></p></div></div><div class="card reveal place-2"><i class="bx bx-medal" aria-hidden="true"></i><div><b><span lang="es">2.º lugar</span><span lang="en">2nd place</span> · 2026</b><h3>Hackathon Ethereum Lima</h3><p><span lang="es">OtterPot</span><span lang="en">OtterPot</span></p></div></div><div class="card reveal place-3"><i class="bx bx-medal" aria-hidden="true"></i><div><b><span lang="es">3.er lugar</span><span lang="en">3rd place</span> · 2026</b><h3>Hackathon Ethereum Bolivia</h3><p><span lang="es">ZIP-0 · bounty Avalanche</span><span lang="en">ZIP-0 · Avalanche bounty</span></p></div></div><div class="card reveal place-1"><i class="bx bx-trophy" aria-hidden="true"></i><div><b><span lang="es">1.er lugar</span><span lang="en">1st place</span> · 2023</b><h3>Hackathon UPB</h3><p><span lang="es">VR Space Mission</span><span lang="en">VR Space Mission</span></p></div></div><div class="card reveal place-3"><i class="bx bx-medal" aria-hidden="true"></i><div><b><span lang="es">3.er lugar</span><span lang="en">3rd place</span> · 2023</b><h3>HackXperience UNIFRANZ</h3><p><span lang="es">SysFusion</span><span lang="en">SysFusion</span></p></div></div><div class="card reveal place-2"><i class="bx bx-medal" aria-hidden="true"></i><div><b><span lang="es">2.º lugar</span><span lang="en">2nd place</span> · 2021</b><h3>Girl Power GP4Tech</h3><p><span lang="es">C-Safe, protección de datos</span><span lang="en">C-Safe, data protection</span></p></div></div><div class="card reveal place-3"><i class="bx bx-medal" aria-hidden="true"></i><div><b><span lang="es">3.er lugar</span><span lang="en">3rd place</span> · 2021</b><h3>IdentiHack Argentina</h3><p><span lang="es">Ci-Vi, identidad digital</span><span lang="en">Ci-Vi, digital identity</span></p></div></div></div>
+  <p class="reveal"><span lang="es">También: competencias Capture The Flag de AGETIC Bolivia (2021 – 2024).</span><span lang="en">Also: AGETIC Bolivia Capture The Flag competitions (2021 – 2024).</span></p>
+</section>
+<section id="certifications"><h2 class="reveal"><i class="bx bx-certification" aria-hidden="true"></i> <span lang="es">Certificaciones y formación</span><span lang="en">Certifications and education</span></h2><ul class="certs"><li class="reveal"><i class="bx bx-badge-check" aria-hidden="true"></i><span><b>Google Cloud Cybersecurity Certificate</b>Google · 2026</span></li><li class="reveal"><i class="bx bx-badge-check" aria-hidden="true"></i><span><b>Google SecOps Foundation</b>Arki1 · 2026</span></li><li class="reveal"><i class="bx bx-badge-check" aria-hidden="true"></i><span><b>Introduction to Security Principles in Cloud Computing</b>Google · 2026</span></li><li class="reveal"><i class="bx bx-badge-check" aria-hidden="true"></i><span><b>Google Cloud Computing Foundations</b>Google · 2026</span></li><li class="reveal"><i class="bx bx-badge-check" aria-hidden="true"></i><span><b>IA Ofensiva/Defensiva</b>C1b3rWall · 2026</span></li><li class="reveal"><i class="bx bx-badge-check" aria-hidden="true"></i><span><b>Introducción a la Seguridad Cibernética</b>Cisco Networking Academy · 2026</span></li><li class="reveal"><i class="bx bx-badge-check" aria-hidden="true"></i><span><b>Educador Certificado de Gemini</b>Google for Education · 2026</span></li><li class="reveal"><i class="bx bx-badge-check" aria-hidden="true"></i><span><b>Cybersecurity Fundamentals</b>IBM · 2025</span></li><li class="reveal"><i class="bx bx-badge-check" aria-hidden="true"></i><span><b>Autopsy Basics and Hands On Forensics</b>BasisTech · 2022</span></li></ul>
+  <p class="reveal"><i class="bx bx-book" aria-hidden="true"></i> <span lang="es">Ingeniería de Sistemas, UAGRM (en curso) · Técnico, Instituto Domingo Savio (2021).</span><span lang="en">Systems Engineering, UAGRM (in progress) · Technician, Instituto Domingo Savio (2021).</span></p>
+</section>
+<section id="community"><h2 class="reveal"><i class="bx bx-group" aria-hidden="true"></i> <span lang="es">Comunidad y liderazgo</span><span lang="en">Community and leadership</span></h2>
+  <figure class="banner reveal"><img src="img/aws-community-day.jpg" width="1200" height="900" alt="AWS Community Day Bolivia 2026" loading="lazy"><figcaption>AWS Community Day Bolivia · 2026</figcaption></figure>
+  <div class="grid"><div class="card reveal"><i class="bx bx-terminal" aria-hidden="true"></i><h3>FICCTHack</h3><p><span lang="es">Fundador y coordinador</span><span lang="en">Founder and coordinator</span> · 2024 →</p></div><div class="card reveal"><i class="bx bxl-aws" aria-hidden="true"></i><h3>AWS Security User Group Bolivia</h3><p><span lang="es">Local Lead</span><span lang="en">Local Lead</span> · 2026</p></div><div class="card reveal"><i class="bx bx-rocket" aria-hidden="true"></i><h3>NASA Space Apps Challenge</h3><p><span lang="es">Local Lead</span><span lang="en">Local Lead</span> · 2024 →</p></div><div class="card reveal"><i class="bx bx-book-reader" aria-hidden="true"></i><h3>Nos Gusta La Ciencia</h3><p><span lang="es">Mentor de desarrollo web</span><span lang="en">Web development mentor</span> · 2021 →</p></div><div class="card reveal"><i class="bx bx-cube" aria-hidden="true"></i><h3>Avalanche Team1</h3><p><span lang="es">Embajador</span><span lang="en">Ambassador</span> · 2026</p></div><div class="card reveal"><i class="bx bx-star" aria-hidden="true"></i><h3>Stellar</h3><p><span lang="es">Embajador</span><span lang="en">Ambassador</span> · 2026</p></div><div class="card reveal"><i class="bx bxl-google" aria-hidden="true"></i><h3>GDG Santa Cruz</h3><p><span lang="es">Desarrollador web</span><span lang="en">Web developer</span> · 2023 – 2026</p></div><div class="card reveal"><i class="bx bx-donate-heart" aria-hidden="true"></i><h3>Ethereum Bolivia</h3><p><span lang="es">Voluntario</span><span lang="en">Volunteer</span> · 2024 – 2026</p></div><div class="card reveal"><i class="bx bxl-microsoft" aria-hidden="true"></i><h3>Microsoft Group Santa Cruz</h3><p><span lang="es">Voluntario</span><span lang="en">Volunteer</span> · 2026</p></div></div>
+</section>
+<section id="contact" class="contact"><h2 class="reveal"><i class="bx bx-envelope-open" aria-hidden="true"></i> <span lang="es">Conectemos</span><span lang="en">Let&#x27;s connect</span></h2>
+  <p class="reveal"><span lang="es">¿Tienes una oportunidad o un proyecto? Escríbeme por LinkedIn.</span><span lang="en">Have an opportunity or a project? Message me on LinkedIn.</span></p>
+  <div class="actions reveal"><a class="btn" href="https://github.com/Pericena" target="_blank" rel="noopener"><i class="bx bxl-github" aria-hidden="true"></i> GitHub</a><a class="btn" href="https://www.linkedin.com/in/lpericena" target="_blank" rel="noopener"><i class="bx bxl-linkedin-square" aria-hidden="true"></i> LinkedIn</a><a class="btn" href="https://lpericena.blogspot.com/" target="_blank" rel="noopener"><i class="bx bxl-blogger" aria-hidden="true"></i> Blogger</a><a class="btn" href="https://builder.aws.com/community/@luishino" target="_blank" rel="noopener"><i class="bx bxl-aws" aria-hidden="true"></i> AWS Builder</a><a class="btn" href="https://twitter.com/Lpericena" target="_blank" rel="noopener"><i class="bx bxl-twitter" aria-hidden="true"></i> X</a><a class="btn" href="https://instagram.com/lpericena" target="_blank" rel="noopener"><i class="bx bxl-instagram" aria-hidden="true"></i> Instagram</a><a class="btn" href="https://facebook.com/100009309755063" target="_blank" rel="noopener"><i class="bx bxl-facebook-circle" aria-hidden="true"></i> Facebook</a></div>
+</section>
 </main>
-<footer><a href="https://github.com/Pericena">GitHub</a> · <a href="https://www.linkedin.com/in/lpericena">LinkedIn</a> · <a href="https://lpericena.blogspot.com">Blog</a> · <a href="https://builder.aws.com/community/@luishino">AWS Builder</a> · <a href="https://twitter.com/Lpericena">X</a> · <a href="https://instagram.com/lpericena">Instagram</a> · <a href="https://facebook.com/100009309755063">Facebook</a></footer>
+<footer>© 2026 Luishiño Pericena Choque</footer>
+<a class="to-top" href="#home" aria-label="Top"><i class="bx bx-up-arrow-alt" aria-hidden="true"></i></a>
+<dialog id="m-puls3" aria-labelledby="h-puls3"><button type="button" class="close" data-close aria-label="Close"><i class="bx bx-x" aria-hidden="true"></i></button><figure><img src="img/puls3.jpg" alt="puls3" loading="lazy"></figure><div class="body"><h3 id="h-puls3">puls3</h3><p><span lang="es">El hub de agentes de IA sobre Stellar: se crean, se descubren y se pagan en USDC.</span><span lang="en">The AI agent hub on Stellar: create agents, find them and pay them in USDC.</span></p><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><p><span lang="es">Los agentes de IA son difíciles de encontrar, de verificar y de pagar con montos pequeños.</span><span lang="en">AI agents are hard to find, hard to trust and awkward to pay in small amounts.</span></p><h4><span lang="es">Qué incluye</span><span lang="en">What it includes</span></h4><ul><li><span lang="es">Agent Studio para definir, probar y desplegar agentes.</span><span lang="en">Agent Studio to define, test and deploy agents.</span></li><li><span lang="es">Identidad on-chain y billetera Stellar propia para cada agente.</span><span lang="en">Own on-chain identity and Stellar wallet for every agent.</span></li><li><span lang="es">Marketplace con reputación y pago por tarea verificado on-chain.</span><span lang="en">Marketplace with reputation and on-chain verified pay-per-task.</span></li></ul><h4><span lang="es">Mi contribución</span><span lang="en">My contribution</span></h4><p><span lang="es">Equipo Zer0-Knowledge-Hack. 59 commits: servidor en Dart, SDK TypeScript (configuración mainnet y protección de red), contratos Soroban y documentación.</span><span lang="en">Zer0-Knowledge-Hack team. 59 commits: Dart server, TypeScript SDK (mainnet config and network guard), Soroban contracts and docs.</span></p><ul class="chips"><li>Stellar</li><li>Soroban</li><li>Rust</li><li>Dart</li><li>TypeScript</li></ul><div class="actions"><a class="btn" href="https://puls3.org" target="_blank" rel="noopener"><i class="bx bx-link-external" aria-hidden="true"></i> puls3.org</a><a class="btn" href="https://github.com/Zer0-Knowledge-Hack/puls3" target="_blank" rel="noopener"><i class="bx bxl-github" aria-hidden="true"></i> GitHub</a></div></div></dialog><dialog id="m-zip0" aria-labelledby="h-zip0"><button type="button" class="close" data-close aria-label="Close"><i class="bx bx-x" aria-hidden="true"></i></button><figure><img src="img/zip0.jpg" alt="ZIP-0" loading="lazy"></figure><div class="body"><h3 id="h-zip0">ZIP-0</h3><p class="award inline"><i class="bx bx-trophy" aria-hidden="true"></i> <span lang="es">3.er lugar + bounty Avalanche · Ethereum Bolivia 2026</span><span lang="en">3rd place + Avalanche bounty · Ethereum Bolivia 2026</span></p><p><span lang="es">Rieles de liquidación transfronteriza en USDC entre cadenas EVM y Stellar.</span><span lang="en">Cross-border USDC settlement rails between EVM chains and Stellar.</span></p><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><p><span lang="es">Las instituciones pierden dinero y tiempo en la cadena de bancos intermediarios.</span><span lang="en">Institutions lose money and time in the correspondent banking chain.</span></p><h4><span lang="es">Qué incluye</span><span lang="en">What it includes</span></h4><ul><li><span lang="es">Bóveda de liquidación on-chain desplegada en testnet.</span><span lang="en">On-chain settlement vault deployed on testnet.</span></li><li><span lang="es">Relayer off-chain, gateway REST y SDK tipado.</span><span lang="en">Off-chain relayer, REST gateway and typed SDK.</span></li><li><span lang="es">Prototipo de hackathon: no mueve fondos reales.</span><span lang="en">Hackathon prototype: it moves no real funds.</span></li></ul><h4><span lang="es">Mi contribución</span><span lang="en">My contribution</span></h4><p><span lang="es">Equipo Zer0-Knowledge-Hack. Persistencia del estado de pagos en el relayer, pruebas de integración CCTP y pago real de demostración en testnet.</span><span lang="en">Zer0-Knowledge-Hack team. Payment state persistence in the relayer, CCTP integration tests and a real demo payment on testnet.</span></p><ul class="chips"><li>Solidity</li><li>TypeScript</li><li>Stellar</li><li>EVM</li></ul><div class="actions"><a class="btn" href="https://zip-0.pages.dev/" target="_blank" rel="noopener"><i class="bx bx-link-external" aria-hidden="true"></i> Demo</a><a class="btn" href="https://youtu.be/yX7G3O1c4tg" target="_blank" rel="noopener"><i class="bx bxl-youtube" aria-hidden="true"></i> Video</a><a class="btn" href="https://github.com/Zer0-Knowledge-Hack/ZIP-0" target="_blank" rel="noopener"><i class="bx bxl-github" aria-hidden="true"></i> GitHub</a></div></div></dialog><dialog id="m-otterpot" aria-labelledby="h-otterpot"><button type="button" class="close" data-close aria-label="Close"><i class="bx bx-x" aria-hidden="true"></i></button><figure><img src="img/otterpot.jpg" alt="OtterPot" loading="lazy"></figure><div class="body"><h3 id="h-otterpot">OtterPot</h3><p class="award inline"><i class="bx bx-trophy" aria-hidden="true"></i> <span lang="es">2.º lugar · ETH Lima 2026</span><span lang="en">2nd place · ETH Lima 2026</span></p><p><span lang="es">Retos entre amigos con un pozo compartido que genera rendimiento, dentro de Telegram.</span><span lang="en">Group challenges with a shared yield-bearing prize pool, inside Telegram.</span></p><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><p><span lang="es">En las apuestas entre amigos alguien guarda el dinero y decide quién ganó, sin transparencia.</span><span lang="en">In friendly bets someone holds the money and picks the winner, with no transparency.</span></p><h4><span lang="es">Qué incluye</span><span lang="en">What it includes</span></h4><ul><li><span lang="es">Contratos en Rust (Arbitrum Stylus).</span><span lang="en">Smart contracts in Rust (Arbitrum Stylus).</span></li><li><span lang="es">El capital genera rendimiento en Aave V3.</span><span lang="en">Pooled capital earns yield on Aave V3.</span></li><li><span lang="es">Bot de Telegram y orquestación en Cloudflare Workers.</span><span lang="en">Telegram bot orchestrated with Cloudflare Workers.</span></li></ul><h4><span lang="es">Mi contribución</span><span lang="en">My contribution</span></h4><p><span lang="es">Equipo Zer0-Knowledge-Hack. Landing y pantallas de la app, internacionalización ES/EN, versión móvil, optimización de imágenes y documentación.</span><span lang="en">Zer0-Knowledge-Hack team. Landing and app screens, ES/EN internationalization, mobile layout, image optimization and docs.</span></p><ul class="chips"><li>Rust</li><li>Stylus</li><li>Arbitrum</li><li>Aave V3</li><li>Telegram</li></ul><div class="actions"><a class="btn" href="https://otterpot.web.app/" target="_blank" rel="noopener"><i class="bx bx-link-external" aria-hidden="true"></i> Demo</a><a class="btn" href="https://github.com/Zer0-Knowledge-Hack/otter-pot" target="_blank" rel="noopener"><i class="bx bxl-github" aria-hidden="true"></i> GitHub</a></div></div></dialog><dialog id="m-kalea" aria-labelledby="h-kalea"><button type="button" class="close" data-close aria-label="Close"><i class="bx bx-x" aria-hidden="true"></i></button><figure><img src="img/kalea.jpg" alt="Kalea" loading="lazy"></figure><div class="body"><h3 id="h-kalea">Kalea</h3><p><span lang="es">API B2B para convertir moneda local y USDC en Latinoamérica.</span><span lang="en">B2B ramp API between local currency and USDC in Latin America.</span></p><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><p><span lang="es">Integrar entradas y salidas de dinero local en un producto es complejo.</span><span lang="en">Adding local on-ramps and off-ramps to a product is complex.</span></p><h4><span lang="es">Qué incluye</span><span lang="en">What it includes</span></h4><ul><li><span lang="es">Escrow en Soroban desplegado en testnet.</span><span lang="en">Soroban escrow deployed on testnet.</span></li><li><span lang="es">El dinero local se mueve entre usuarios y comerciantes, sin custodia de Kalea.</span><span lang="en">Local money moves between users and merchants; Kalea never holds it.</span></li><li><span lang="es">Proyecto en etapa temprana.</span><span lang="en">Early-stage project.</span></li></ul><h4><span lang="es">Mi contribución</span><span lang="en">My contribution</span></h4><p><span lang="es">Equipo Zer0-Knowledge-Hack. Inicio de sesión de comerciantes con tokens de Privy y mensajes firmados con billetera Solana, y documentación web para desarrolladores.</span><span lang="en">Zer0-Knowledge-Hack team. Merchant sign-in with Privy access tokens and Solana wallet messages, plus web developer docs.</span></p><ul class="chips"><li>Stellar</li><li>Soroban</li><li>Rust</li><li>TypeScript</li><li>Astro</li></ul><div class="actions"><a class="btn" href="https://getkalea.pages.dev" target="_blank" rel="noopener"><i class="bx bx-link-external" aria-hidden="true"></i> Demo</a><a class="btn" href="https://github.com/Zer0-Knowledge-Hack/KALEA" target="_blank" rel="noopener"><i class="bx bxl-github" aria-hidden="true"></i> GitHub</a></div></div></dialog><dialog id="m-stellar-elite" aria-labelledby="h-stellar-elite"><button type="button" class="close" data-close aria-label="Close"><i class="bx bx-x" aria-hidden="true"></i></button><figure><img src="https://blogger.googleusercontent.com/img/a/AVvXsEhXewFtr8ZEv5Xofiz7Y59P_UzRF4Cd-MPAAzXjzMhe1kzxirhBEvTAGIhYBGPBIdWmZFaxJBpS5gwA5JqrWZPuP5_HrGII73lhazpkN5xvcvgfPJUZP8Z6McBeGKhlhEENKrjc3ATt29J0WTTjBf9iTLRZ6V8sCTuS78BiyFwKTp4DSiOfXxRzBkCZ5EU=s1600" alt="Stellar Elite: Event Pass &amp; RWA Launchpad" loading="lazy"></figure><div class="body"><h3 id="h-stellar-elite">Stellar Elite: Event Pass &amp; RWA Launchpad</h3><p><span lang="es">Smart contracts en Soroban construidos y desplegados en Stellar Testnet.</span><span lang="en">Soroban smart contracts built and deployed on Stellar Testnet.</span></p><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><p><span lang="es">Llevar un contrato desde la idea hasta una invocación real y comprobable.</span><span lang="en">Taking a contract from idea to a real, verifiable invocation.</span></p><h4><span lang="es">Qué incluye</span><span lang="en">What it includes</span></h4><ul><li><span lang="es">Event Pass: un pase que se compra y se usa una sola vez.</span><span lang="en">Event Pass: a pass you buy and can use only once.</span></li><li><span lang="es">RWA Launchpad: regla de inversión mínima de 500 con error AmountTooLow.</span><span lang="en">RWA Launchpad: minimum investment rule of 500 with an AmountTooLow error.</span></li><li><span lang="es">Pruebas del contrato y transacción verificable en el explorador.</span><span lang="en">Contract tests and a transaction you can verify on the explorer.</span></li></ul><h4><span lang="es">Mi contribución</span><span lang="en">My contribution</span></h4><p><span lang="es">Trabajo individual del programa Stellar Elite Bolivia.</span><span lang="en">Individual work in the Stellar Elite Bolivia program.</span></p><ul class="chips"><li>Soroban</li><li>Rust</li><li>Stellar Testnet</li></ul><div class="actions"><a class="btn" href="https://lpericena.blogspot.com/2026/09/build-stellar-elite-construyendo-y.html" target="_blank" rel="noopener"><i class="bx bxl-blogger" aria-hidden="true"></i> Launchpad</a><a class="btn" href="https://lpericena.blogspot.com/2026/09/build-stellar-elite-event-pass-en.html" target="_blank" rel="noopener"><i class="bx bxl-blogger" aria-hidden="true"></i> Event Pass</a><a class="btn" href="https://stellar.expert/explorer/testnet/contract/CB5SEQH4REXIVHLGZ5MW7O7TFRZV5JM4RWIZAOIMDLA2NHFZDOQ55FUS" target="_blank" rel="noopener"><i class="bx bx-search-alt" aria-hidden="true"></i> Explorer</a><a class="btn" href="https://github.com/Pericena/Stellar-Build" target="_blank" rel="noopener"><i class="bx bxl-github" aria-hidden="true"></i> GitHub</a></div></div></dialog><dialog id="m-aws-lab" aria-labelledby="h-aws-lab"><button type="button" class="close" data-close aria-label="Close"><i class="bx bx-x" aria-hidden="true"></i></button><figure><img src="https://raw.githubusercontent.com/Pericena/aws_builder/HEAD/cloud_security_lab/docs/kiro-aws-audit-flow.svg" alt="AWS Cloud Security Lab" loading="lazy"></figure><div class="body"><h3 id="h-aws-lab">AWS Cloud Security Lab</h3><p><span lang="es">Auditor de solo lectura para servidores Ubuntu/Debian y cuentas AWS.</span><span lang="en">Read-only auditor for Ubuntu/Debian servers and AWS accounts.</span></p><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><p><span lang="es">Saber qué configuraciones necesitan revisión sin modificar nada.</span><span lang="en">Knowing which settings need review without changing anything.</span></p><h4><span lang="es">Qué incluye</span><span lang="en">What it includes</span></h4><ul><li><span lang="es">Revisa usuarios, SSH, firewall, servicios y permisos en Linux.</span><span lang="en">Checks Linux users, SSH, firewall, services and permissions.</span></li><li><span lang="es">Inventario de EC2, IAM, S3, CloudTrail, GuardDuty y Security Hub.</span><span lang="en">Inventories EC2, IAM, S3, CloudTrail, GuardDuty and Security Hub.</span></li><li><span lang="es">Evidencia en JSON con respaldo y sumas SHA-256.</span><span lang="en">JSON evidence with a backup archive and SHA-256 sums.</span></li></ul><h4><span lang="es">Mi contribución</span><span lang="en">My contribution</span></h4><p><span lang="es">Autor, único contribuidor del repositorio.</span><span lang="en">Author and sole contributor of the repository.</span></p><ul class="chips"><li>AWS</li><li>Python</li><li>Shell</li><li>Linux</li></ul><div class="actions"><a class="btn" href="https://github.com/Pericena/aws_builder/tree/HEAD/cloud_security_lab" target="_blank" rel="noopener"><i class="bx bxl-github" aria-hidden="true"></i> GitHub</a><a class="btn" href="https://youtube.com/shorts/OYOv5CxavpM" target="_blank" rel="noopener"><i class="bx bxl-youtube" aria-hidden="true"></i> Video</a></div></div></dialog><dialog id="m-portscanner" aria-labelledby="h-portscanner"><button type="button" class="close" data-close aria-label="Close"><i class="bx bx-x" aria-hidden="true"></i></button><figure><img src="https://raw.githubusercontent.com/Pericena/PortScanner/main/screencapture/screencapture-127-0-0-1-5200-2024-12-29-19_29_35.png" alt="PortScanner" loading="lazy"></figure><div class="body"><h3 id="h-portscanner">PortScanner</h3><p><span lang="es">Escáner de puertos con análisis de vulnerabilidades asistido por IA.</span><span lang="en">Port scanner with AI-assisted vulnerability analysis.</span></p><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><p><span lang="es">Interpretar los resultados de Nmap requiere tiempo y experiencia.</span><span lang="en">Reading Nmap results takes time and experience.</span></p><h4><span lang="es">Qué incluye</span><span lang="en">What it includes</span></h4><ul><li><span lang="es">Escaneos con Nmap desde una interfaz web.</span><span lang="en">Nmap scans from a web interface.</span></li><li><span lang="es">Clasificación de hallazgos con OpenAI.</span><span lang="en">Findings classified with OpenAI.</span></li><li><span lang="es">Reportes con gráficos. Úsalo solo en redes autorizadas.</span><span lang="en">Reports with charts. Use only on authorized networks.</span></li></ul><h4><span lang="es">Mi contribución</span><span lang="en">My contribution</span></h4><p><span lang="es">Repositorio propio, con un segundo contribuidor.</span><span lang="en">My repository, with a second contributor.</span></p><ul class="chips"><li>Python</li><li>Flask</li><li>Nmap</li><li>OpenAI</li><li>Docker</li></ul><div class="actions"><a class="btn" href="https://github.com/Pericena/PortScanner" target="_blank" rel="noopener"><i class="bx bxl-github" aria-hidden="true"></i> GitHub</a><a class="btn" href="https://lpericena.blogspot.com/2025/01/portscanner-explorando-la-seguridad-con.html" target="_blank" rel="noopener"><i class="bx bxl-blogger" aria-hidden="true"></i> Blog</a></div></div></dialog><dialog id="m-ciclopeclic" aria-labelledby="h-ciclopeclic"><button type="button" class="close" data-close aria-label="Close"><i class="bx bx-x" aria-hidden="true"></i></button><figure><img src="https://raw.githubusercontent.com/Pericena/CiclopeClic/main/img/screencapture/screencapture-1.png" alt="CiclopeClic" loading="lazy"></figure><div class="body"><h3 id="h-ciclopeclic">CiclopeClic</h3><p><span lang="es">Concienciación contra phishing para auditorías internas autorizadas.</span><span lang="en">Phishing awareness training for authorized internal audits.</span></p><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><p><span lang="es">Las personas necesitan practicar para reconocer enlaces engañosos.</span><span lang="en">People need practice to recognize deceptive links.</span></p><h4><span lang="es">Qué incluye</span><span lang="en">What it includes</span></h4><ul><li><span lang="es">Enlaces de simulación controlados.</span><span lang="en">Controlled simulation links.</span></li><li><span lang="es">Mensajes de entrenamiento asistidos por IA.</span><span lang="en">AI-assisted training messages.</span></li></ul><h4><span lang="es">Mi contribución</span><span lang="en">My contribution</span></h4><p><span lang="es">Autor, único contribuidor del repositorio.</span><span lang="en">Author and sole contributor of the repository.</span></p><ul class="chips"><li>Python</li><li>Flask</li><li>HTML</li></ul><div class="actions"><a class="btn" href="https://github.com/Pericena/CiclopeClic" target="_blank" rel="noopener"><i class="bx bxl-github" aria-hidden="true"></i> GitHub</a><a class="btn" href="https://lpericena.blogspot.com/2024/02/ciclopeclic-generador-de-enlaces-con-ia.html" target="_blank" rel="noopener"><i class="bx bxl-blogger" aria-hidden="true"></i> Blog</a></div></div></dialog><dialog id="m-dappdoctor" aria-labelledby="h-dappdoctor"><button type="button" class="close" data-close aria-label="Close"><i class="bx bx-x" aria-hidden="true"></i></button><figure><img src="img/dappdoctor.jpg" alt="DApp Doctor" loading="lazy"></figure><div class="body"><h3 id="h-dappdoctor">DApp Doctor</h3><p><span lang="es">Diagnóstico de solo lectura de la configuración RPC de una dApp.</span><span lang="en">Read-only diagnosis of a dApp&#x27;s RPC configuration.</span></p><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><p><span lang="es">Una dApp mal configurada no se cae: muestra números equivocados.</span><span lang="en">A misconfigured dApp does not crash: it shows wrong numbers.</span></p><h4><span lang="es">Qué incluye</span><span lang="en">What it includes</span></h4><ul><li><span lang="es">Seis comprobaciones verificadas en Base.</span><span lang="en">Six checks verified on Base.</span></li><li><span lang="es">Comparación antes y después de corregir.</span><span lang="en">Before/after comparison of the fix.</span></li><li><span lang="es">Creado para el hackathon Burning Token de NERDCONF.</span><span lang="en">Built for NERDCONF&#x27;s Burning Token hackathon.</span></li></ul><h4><span lang="es">Mi contribución</span><span lang="en">My contribution</span></h4><p><span lang="es">Colaborador del equipo: escucha directa de RPC e integración de ramas.</span><span lang="en">Team contributor: direct RPC listener and branch integration.</span></p><ul class="chips"><li>TypeScript</li><li>JavaScript</li><li>RPC</li></ul><div class="actions"><a class="btn" href="https://dapp-doctor.vercel.app" target="_blank" rel="noopener"><i class="bx bx-link-external" aria-hidden="true"></i> Demo</a><a class="btn" href="https://github.com/Zer0-Knowledge-Hack/dapp-doctor" target="_blank" rel="noopener"><i class="bx bxl-github" aria-hidden="true"></i> GitHub</a></div></div></dialog><dialog id="m-pulse" aria-labelledby="h-pulse"><button type="button" class="close" data-close aria-label="Close"><i class="bx bx-x" aria-hidden="true"></i></button><figure><img src="img/pulse.jpg" alt="pulse" loading="lazy"></figure><div class="body"><h3 id="h-pulse">pulse</h3><p><span lang="es">Marketplace para contratar agentes DeFi en BNB Smart Chain.</span><span lang="en">Marketplace to hire DeFi agents on BNB Smart Chain.</span></p><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><p><span lang="es">Encontrar, comparar y contratar un agente DeFi en un solo lugar.</span><span lang="en">Finding, comparing and hiring a DeFi agent in one place.</span></p><h4><span lang="es">Qué incluye</span><span lang="en">What it includes</span></h4><ul><li><span lang="es">Cuatro categorías: rebalanceo, grid trading, yield y health factor.</span><span lang="en">Four categories: rebalancing, grid trading, yield and health factor.</span></li><li><span lang="es">Contratación on-chain en testnet.</span><span lang="en">On-chain hiring on testnet.</span></li></ul><h4><span lang="es">Mi contribución</span><span lang="en">My contribution</span></h4><p><span lang="es">Equipo Zer0-Knowledge-Hack. Contratación en BSC testnet, interfaz del marketplace y conexión con la API.</span><span lang="en">Zer0-Knowledge-Hack team. Hiring on BSC testnet, marketplace UI and API connection.</span></p><ul class="chips"><li>React</li><li>TypeScript</li><li>BNB Chain</li></ul><div class="actions"><a class="btn" href="https://pulse-94i.pages.dev/" target="_blank" rel="noopener"><i class="bx bx-link-external" aria-hidden="true"></i> Demo</a><a class="btn" href="https://github.com/Zer0-Knowledge-Hack/pulse" target="_blank" rel="noopener"><i class="bx bxl-github" aria-hidden="true"></i> GitHub</a></div></div></dialog><dialog id="m-hermes" aria-labelledby="h-hermes"><button type="button" class="close" data-close aria-label="Close"><i class="bx bx-x" aria-hidden="true"></i></button><figure><div class="placeholder"><i class="bx bx-conversation" aria-hidden="true"></i></div></figure><div class="body"><h3 id="h-hermes">Hermes Wallbit</h3><p><span lang="es">Agente conversacional sobre la API de Wallbit que opera previa confirmación humana.</span><span lang="en">Conversational agent on the Wallbit API that trades only after human confirmation.</span></p><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><p><span lang="es">Consultar una cuenta de inversión y operar desde un chat.</span><span lang="en">Checking an investment account and acting from a chat.</span></p><h4><span lang="es">Qué incluye</span><span lang="en">What it includes</span></h4><ul><li><span lang="es">Corre en Cloudflare Workers, con un objeto aislado por chat.</span><span lang="en">Runs on Cloudflare Workers with an isolated object per chat.</span></li><li><span lang="es">La compra requiere confirmación de la persona.</span><span lang="en">Every purchase needs the person&#x27;s confirmation.</span></li></ul><h4><span lang="es">Mi contribución</span><span lang="en">My contribution</span></h4><p><span lang="es">Equipo Zer0-Knowledge-Hack. Agente de WhatsApp sobre la API de Wallbit.</span><span lang="en">Zer0-Knowledge-Hack team. WhatsApp agent on the Wallbit API.</span></p><ul class="chips"><li>TypeScript</li><li>Cloudflare Workers</li><li>Workers AI</li></ul><div class="actions"><a class="btn" href="https://github.com/Zer0-Knowledge-Hack/hermes_wallbit" target="_blank" rel="noopener"><i class="bx bxl-github" aria-hidden="true"></i> GitHub</a></div></div></dialog><dialog id="m-agroclima" aria-labelledby="h-agroclima"><button type="button" class="close" data-close aria-label="Close"><i class="bx bx-x" aria-hidden="true"></i></button><figure><img src="img/agroclima.jpg" alt="AgroClima Santa Cruz" loading="lazy"></figure><div class="body"><h3 id="h-agroclima">AgroClima Santa Cruz</h3><p><span lang="es">Apoyo a decisiones agroclimáticas para productores de soja.</span><span lang="en">Agroclimatic decision support for soybean producers.</span></p><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><p><span lang="es">El clima manda y las decisiones de siembra llegan tarde.</span><span lang="en">Weather rules and planting decisions come too late.</span></p><h4><span lang="es">Qué incluye</span><span lang="en">What it includes</span></h4><ul><li><span lang="es">Datos de NASA POWER y pronóstico de Open-Meteo.</span><span lang="en">NASA POWER data and Open-Meteo forecast.</span></li><li><span lang="es">Semáforo por etapa del cultivo con explicaciones claras.</span><span lang="en">Per-stage traffic light with plain explanations.</span></li><li><span lang="es">Prototipo para el Hackathon Regional 2026.</span><span lang="en">Prototype for the 2026 Regional Hackathon.</span></li></ul><h4><span lang="es">Mi contribución</span><span lang="en">My contribution</span></h4><p><span lang="es">Autor, único contribuidor del repositorio.</span><span lang="en">Author and sole contributor of the repository.</span></p><ul class="chips"><li>React</li><li>TypeScript</li><li>FastAPI</li><li>Leaflet</li><li>Firebase</li></ul><div class="actions"><a class="btn" href="https://pericena.github.io/AgroClimaDecide/" target="_blank" rel="noopener"><i class="bx bx-link-external" aria-hidden="true"></i> Demo</a><a class="btn" href="https://github.com/Pericena/AgroClimaDecide" target="_blank" rel="noopener"><i class="bx bxl-github" aria-hidden="true"></i> GitHub</a></div></div></dialog><dialog id="m-shoe" aria-labelledby="h-shoe"><button type="button" class="close" data-close aria-label="Close"><i class="bx bx-x" aria-hidden="true"></i></button><figure><div class="placeholder"><i class="bx bx-camera" aria-hidden="true"></i></div></figure><div class="body"><h3 id="h-shoe">Shoe Counter AI</h3><p><span lang="es">Gestión de una tienda de calzado con conteo por visión por computadora.</span><span lang="en">Shoe store management with computer-vision counting.</span></p><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><p><span lang="es">Contar y controlar inventario a mano es lento y propenso a errores.</span><span lang="en">Counting and tracking stock by hand is slow and error-prone.</span></p><h4><span lang="es">Qué incluye</span><span lang="en">What it includes</span></h4><ul><li><span lang="es">Detección de zapatos en fotos o cámara con revisión humana.</span><span lang="en">Shoe detection from photos or camera with human review.</span></li><li><span lang="es">Inventario por modelo, talla y color con movimientos inmutables.</span><span lang="en">Stock by model, size and color with immutable movements.</span></li><li><span lang="es">Sesión segura, hash scrypt, CSRF y bloqueo por intentos.</span><span lang="en">Secure sessions, scrypt hashing, CSRF and lockout.</span></li></ul><h4><span lang="es">Mi contribución</span><span lang="en">My contribution</span></h4><p><span lang="es">Autor, único contribuidor del repositorio.</span><span lang="en">Author and sole contributor of the repository.</span></p><ul class="chips"><li>Python</li><li>Flask</li><li>PostgreSQL</li><li>YOLO</li><li>Docker</li></ul><div class="actions"><a class="btn" href="https://github.com/Pericena/shoe_counter_ai" target="_blank" rel="noopener"><i class="bx bxl-github" aria-hidden="true"></i> GitHub</a></div></div></dialog><dialog id="m-zerowidth" aria-labelledby="h-zerowidth"><button type="button" class="close" data-close aria-label="Close"><i class="bx bx-x" aria-hidden="true"></i></button><figure><img src="img/zerowidth.jpg" alt="zero-width.io" loading="lazy"></figure><div class="body"><h3 id="h-zerowidth">zero-width.io</h3><p><span lang="es">Esteganografía con caracteres invisibles.</span><span lang="en">Steganography with invisible characters.</span></p><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><p><span lang="es">Entender cómo se puede ocultar información en un texto aparentemente normal.</span><span lang="en">Understanding how data can hide in normal-looking text.</span></p><h4><span lang="es">Qué incluye</span><span lang="en">What it includes</span></h4><ul><li><span lang="es">Cifrar y descifrar mensajes dentro de texto público.</span><span lang="en">Encode and decode messages inside public text.</span></li><li><span lang="es">Todo funciona en el navegador.</span><span lang="en">Runs in the browser.</span></li></ul><h4><span lang="es">Mi contribución</span><span lang="en">My contribution</span></h4><p><span lang="es">Autor, único contribuidor del repositorio.</span><span lang="en">Author and sole contributor of the repository.</span></p><ul class="chips"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li></ul><div class="actions"><a class="btn" href="https://pericena.github.io/zero-width.io/public/" target="_blank" rel="noopener"><i class="bx bx-link-external" aria-hidden="true"></i> Demo</a><a class="btn" href="https://github.com/Pericena/zero-width.io" target="_blank" rel="noopener"><i class="bx bxl-github" aria-hidden="true"></i> GitHub</a></div></div></dialog><dialog id="m-spaceapps" aria-labelledby="h-spaceapps"><button type="button" class="close" data-close aria-label="Close"><i class="bx bx-x" aria-hidden="true"></i></button><figure><img src="img/spaceapps.jpg" alt="NASA Space Apps Santa Cruz" loading="lazy"></figure><div class="body"><h3 id="h-spaceapps">NASA Space Apps Santa Cruz</h3><p><span lang="es">Plataforma del hackathon NASA Space Apps en Santa Cruz.</span><span lang="en">Platform for the NASA Space Apps hackathon in Santa Cruz.</span></p><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><p><span lang="es">Reunir inscripciones, mentores y eventos del hackathon.</span><span lang="en">Bringing together sign-ups, mentors and hackathon events.</span></p><h4><span lang="es">Qué incluye</span><span lang="en">What it includes</span></h4><ul><li><span lang="es">Sitio con eventos, mentores y credenciales.</span><span lang="en">Site with events, mentors and credentials.</span></li></ul><h4><span lang="es">Mi contribución</span><span lang="en">My contribution</span></h4><p><span lang="es">Local Lead del evento desde 2024.</span><span lang="en">Local Lead of the event since 2024.</span></p><ul class="chips"><li>TypeScript</li><li>Firebase</li></ul><div class="actions"><a class="btn" href="https://spaceappssantacruz.web.app/" target="_blank" rel="noopener"><i class="bx bx-link-external" aria-hidden="true"></i> Demo</a></div></div></dialog><dialog id="m-cripto" aria-labelledby="h-cripto"><button type="button" class="close" data-close aria-label="Close"><i class="bx bx-x" aria-hidden="true"></i></button><figure><img src="img/cripto.jpg" alt="CriptoConferencia" loading="lazy"></figure><div class="body"><h3 id="h-cripto">CriptoConferencia</h3><p><span lang="es">Plataforma para conferencias de blockchain y criptomonedas.</span><span lang="en">Platform for blockchain and cryptocurrency conferences.</span></p><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><p><span lang="es">Publicar agenda, ponentes y entradas de un evento.</span><span lang="en">Publishing the agenda, speakers and tickets of an event.</span></p><h4><span lang="es">Qué incluye</span><span lang="en">What it includes</span></h4><ul><li><span lang="es">Cronograma, ponentes, organizadores y venta de entradas.</span><span lang="en">Schedule, speakers, organizers and ticketing.</span></li></ul><h4><span lang="es">Mi contribución</span><span lang="en">My contribution</span></h4><p><span lang="es">Proyecto web de mi portafolio.</span><span lang="en">Web project from my portfolio.</span></p><ul class="chips"><li>JavaScript</li></ul><div class="actions"><a class="btn" href="https://criptoconferencia.net/" target="_blank" rel="noopener"><i class="bx bx-link-external" aria-hidden="true"></i> Demo</a></div></div></dialog>
 </body>
 </html>
