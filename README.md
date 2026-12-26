@@ -3,7 +3,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 300px)" srcset="assets/profile-mobile-dark.svg">
   <source media="(max-width: 300px)" srcset="assets/profile-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg">
-  <img src="assets/profile-light.svg" width="1500" height="300" alt="Luishiño Pericena Choque, Cybersecurity Specialist y Application Security, Santa Cruz, Bolivia.">
+  <img src="assets/profile-light.svg" width="100%" height="300" alt="Luishiño Pericena Choque, Cybersecurity Specialist y Application Security, Santa Cruz, Bolivia.">
 </picture>
 </p>
 
@@ -23,30 +23,6 @@ Especialista en ciberseguridad: **seguridad defensiva, análisis de riesgos y ge
 
 **[Ver el portafolio completo →](https://pericena.github.io/Pericena/)**
 
-<details>
-<summary>Ver neofetch como texto</summary>
-
-```text
-$ neofetch
-Pericena@github 🧑🏻‍💻
-------------------------------------------------------------
-OS         : Debian Linux x86_64
-Shell      : zsh
-pronouns   : he | him
-Name       : Luishiño Pericena Choque
-Title      : Cybersecurity Specialist | Application Security
-Location   : Santa Cruz, Bolivia
-Focus      : Defensive Security | Cloud Security | DevSecOps
-Frameworks : Laravel, Flask, Astro, React, Spring Boot
-Languages  : Python, JavaScript, Bash, Java, SQL, C++, C#
-Learning   : Cloud Architecture, Security Operations, Microservices
-Interests  : Cybersecurity, Linux, Open Source, Anime, Books
-Blog       : https://lpericena.blogspot.com
-Twitter    : @Lpericena
-LinkedIn   : https://www.linkedin.com/in/lpericena
-```
-
-</details>
 
 ## Tech Stack
 
