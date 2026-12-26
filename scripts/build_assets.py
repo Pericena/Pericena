@@ -42,12 +42,53 @@ def text(x, y, content, fill, size=18, weight=400, extra=""):
             f'font-weight="{weight}" {extra}>{escape(content)}</text>')
 
 
-def card(c, width, height, label, body):
+def card(c, width, height, label, body, title="pericena@github: ~"):
+    """Ventana de terminal: borde, barra de titulo y contenido."""
+    dots = "".join(f'<circle cx="{x}" cy="24" r="6" fill="{color}"/>'
+                   for x, color in ((26, "#FF5F57"), (46, "#FEBC2E"), (66, "#28C840")))
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
             f'viewBox="0 0 {width} {height}" role="img" aria-label="{escape(label)}" font-family="{FONT}">'
             f'<title>{escape(label)}</title>'
-            f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="18" '
-            f'fill="{c["bg"]}" stroke="{c["border"]}" stroke-width="2"/>{body}</svg>\n')
+            f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="14" '
+            f'fill="{c["bg"]}" stroke="{c["border"]}" stroke-width="2"/>'
+            f'<path d="M1 48V15Q1 1 15 1H{width - 15}Q{width - 1} 1 {width - 1} 15V48Z" fill="{c["panel"]}"/>'
+            f'<path d="M1 48H{width - 1}" stroke="{c["border"]}" stroke-width="1.5"/>{dots}'
+            f'{text(width / 2, 30, title, c["muted"], 16, extra=chr(32) + "text-anchor=" + chr(34) + "middle" + chr(34))}'
+            f'{body}</svg>\n')
+
+
+def typing(c, x, y, size, phrases, seconds=3.5):
+    """Frases que se escriben y borran en bucle, con cursor (animacion SMIL)."""
+    total = seconds * len(phrases)
+    out, times, positions = "", [0.0], [x]
+    for i, phrase in enumerate(phrases):
+        width = round(len(phrase) * size * 0.6)
+        start, slot = i / len(phrases), 1 / len(phrases)
+        marks = [start, start + slot * 0.35, start + slot * 0.82, start + slot * 0.97]
+        keys, values = [0.0], [0]
+        for t, v in zip(marks, (0, width, width, 0)):
+            if t > keys[-1]:
+                keys.append(t)
+                values.append(v)
+        keys.append(1.0)
+        values.append(0)
+        times += marks
+        positions += [x, x + width, x + width, x]
+        out += (f'<clipPath id="type{i}"><rect x="{x}" y="{y - size}" height="{size * 1.4}" width="{width if i == 0 else 0}">'
+                f'<animate attributeName="width" dur="{total}s" repeatCount="indefinite" '
+                f'values="{";".join(map(str, values))}" keyTimes="{";".join(f"{k:.4f}" for k in keys)}"/></rect></clipPath>'
+                + text(x, y, phrase, c["accent"], size, 700,
+                       f'clip-path="url(#type{i})" textLength="{width}" lengthAdjust="spacingAndGlyphs"'))
+    keys, values = [], []
+    for t, v in zip(times + [1.0], positions + [x]):
+        if not keys or t > keys[-1]:
+            keys.append(t)
+            values.append(v)
+    out += (f'<rect x="{x}" y="{y - size + 3}" width="{size * 0.5}" height="{size + 2}" fill="{c["accent"]}">'
+            f'<animate attributeName="x" dur="{total}s" repeatCount="indefinite" '
+            f'values="{";".join(map(str, values))}" keyTimes="{";".join(f"{k:.4f}" for k in keys)}"/>'
+            f'<animate attributeName="opacity" dur="0.9s" repeatCount="indefinite" calcMode="discrete" values="1;0"/></rect>')
+    return out
 
 
 def avatar(c, x, y, size):
@@ -61,56 +102,67 @@ LABEL = ("Luishiño Pericena Choque, Cybersecurity Specialist y Application Secu
          + "; ".join(f"{k}: {v}" for k, v, _ in NEOFETCH))
 
 
+ROLES = ["Cybersecurity Specialist · Application Security", "Defensive Security · SOC · GRC",
+         "Cloud Security · DevSecOps", "Stellar & Web3 Builder"]
+ROLES_MOBILE = ["Cybersecurity · AppSec", "Defensive Security · SOC", "Cloud Security · DevSecOps",
+                "Stellar & Web3 Builder"]
+
+# Valores cortos para que la tarjeta del celular no quede alta
+NEOFETCH_MOBILE = [("OS", "Debian Linux · zsh"), ("pronouns", "he | him"), ("Location", "Santa Cruz, Bolivia"),
+                   ("Focus", "Defense · Cloud · DevSecOps"), ("Stack", "Flask, Laravel, React, Astro"),
+                   ("Code", "Python, JS, Bash, Java, SQL"), ("Learning", "Cloud Arch, SecOps")]
+
+
 def profile(c):
-    """Tarjeta unica para escritorio: avatar, nombre y neofetch."""
-    body = avatar(c, 52, 100, 280)
-    x, value_x = 390, 562
-    body += text(x, 70, "Luishiño Pericena", c["text"], 46, 700)
-    body += text(x, 108, "Cybersecurity Specialist · Application Security", c["accent"], 22, 600)
-    body += f'<path d="M{x} 132H1150" stroke="{c["border"]}" stroke-width="1.5"/>'
-    y = 170
+    """Tarjeta de escritorio: avatar, nombre, rol que rota y neofetch."""
+    body = avatar(c, 42, 110, 220)
+    x, value_x = 310, 470
+    body += text(x, 98, "Luishiño Pericena", c["text"], 38, 700)
+    body += typing(c, x, 134, 22, ROLES)
+    body += f'<path d="M{x} 152H1160" stroke="{c["border"]}" stroke-width="1.5"/>'
+    y = 182
     for key, value, _ in NEOFETCH:
-        body += text(x, y, key, c["accent"], 20, 700)
-        body += text(value_x, y, value, c["text"], 20)
-        y += 34
-    return card(c, 1200, 460, LABEL, body)
+        body += text(x, y, key, c["accent"], 18, 700)
+        body += text(value_x, y, value, c["text"], 18)
+        y += 26
+    return card(c, 1200, 390, LABEL, body, "pericena@github: ~ — neofetch")
 
 
 def profile_mobile(c):
-    """Version vertical: letra legible en pantallas angostas."""
-    body = avatar(c, 210, 36, 180)
-    body += text(300, 280, "Luishiño Pericena", c["text"], 44, 700, 'text-anchor="middle"')
-    body += text(300, 320, "Cybersecurity · AppSec", c["accent"], 27, 600, 'text-anchor="middle"')
-    body += f'<path d="M36 346H564" stroke="{c["border"]}" stroke-width="1.5"/>'
-    y = 388
-    for key, value, lines in NEOFETCH:
-        body += text(36, y, key, c["accent"], 23, 700)
-        for line in lines or [value]:
-            y += 32
-            body += text(36, y, line, c["text"], 23)
-        y += 46
-    return card(c, 600, y - 14, LABEL, body)
+    body = avatar(c, 34, 72, 104)
+    body += text(166, 120, "Luishiño Pericena", c["text"], 36, 700)
+    body += text(166, 156, "$ neofetch", c["muted"], 22)
+    body += typing(c, 30, 222, 24, ROLES_MOBILE)
+    body += f'<path d="M30 244H570" stroke="{c["border"]}" stroke-width="1.5"/>'
+    y = 280
+    for key, value in NEOFETCH_MOBILE:
+        body += text(30, y, key, c["accent"], 21, 700)
+        body += text(176, y, value, c["text"], 21)
+        y += 33
+    return card(c, 600, y + 4, LABEL, body, "pericena@github: ~")
 
 
-def bars(c, x, y, width):
-    body = text(x, y, "Lenguajes en mis repos", c["text"], 22, 700)
+def bars(c, x, y, width, step=28):
+    body = ""
     top = max(n for _, n in LANGUAGES)
     for i, (name, count) in enumerate(LANGUAGES):
-        row = y + 40 + i * 30
-        size = count * width / top
-        body += text(x, row, name, c["muted"], 18)
-        body += f'<rect x="{x + 130}" y="{row - 13}" width="{size}" height="14" rx="7" fill="{c["accent"]}"/>'
-        body += text(x + 142 + size, row, str(count), c["text"], 17)
+        row = y + i * step
+        size = round(count * width / top)
+        body += text(x, row, name, c["muted"], 19)
+        body += (f'<rect x="{x + 140}" y="{row - 13}" width="{size}" height="14" rx="3" fill="{c["accent"]}">'
+                 f'<animate attributeName="width" from="0" to="{size}" dur="1.4s" fill="freeze"/></rect>')
+        body += text(x + 152 + size, row, str(count), c["text"], 18)
     return body
 
 
-def years(c, x, y):
-    body = text(x, y, "Reconocimientos", c["text"], 22, 700)
+def years(c, x, y, step=28):
+    body = ""
     for i, (year, count) in enumerate(AWARDS):
-        cx = x + 40 + i * 120
-        body += f'<circle cx="{cx}" cy="{y + 74}" r="{22 + count * 5}" fill="none" stroke="{c["status"]}" stroke-width="3"/>'
-        body += text(cx, y + 83, str(count), c["text"], 26, 700, 'text-anchor="middle"')
-        body += text(cx, y + 150, year, c["muted"], 18, extra='text-anchor="middle"')
+        row = y + i * step
+        body += text(x, row, year, c["muted"], 19)
+        for n in range(count):
+            body += f'<rect x="{x + 70 + n * 30}" y="{row - 15}" width="22" height="18" rx="3" fill="{c["status"]}"/>'
+        body += text(x + 80 + count * 30, row, str(count), c["text"], 18)
     return body
 
 
@@ -119,11 +171,16 @@ STATS_LABEL = ("Repositorios por lenguaje: " + ", ".join(f"{n} {v}" for n, v in 
 
 
 def stats(c):
-    return card(c, 1200, 230, STATS_LABEL, bars(c, 48, 46, 420) + years(c, 780, 46))
+    body = text(40, 84, "$ ./stats.sh --languages", c["status"], 19, 700) + bars(c, 40, 120, 380)
+    body += text(760, 84, "$ ./stats.sh --awards", c["status"], 19, 700) + years(c, 760, 120)
+    body += f'<path d="M720 66V236" stroke="{c["border"]}" stroke-width="1.5"/>'
+    return card(c, 1200, 252, STATS_LABEL, body, "pericena@github: ~/stats")
 
 
 def stats_mobile(c):
-    return card(c, 600, 440, STATS_LABEL, bars(c, 40, 48, 360) + years(c, 150, 244))
+    body = text(30, 84, "$ ./stats.sh --languages", c["status"], 21, 700) + bars(c, 30, 118, 320)
+    body += text(30, 278, "$ ./stats.sh --awards", c["status"], 21, 700) + years(c, 30, 312)
+    return card(c, 600, 390, STATS_LABEL, body, "pericena@github: ~/stats")
 
 
 def main():
