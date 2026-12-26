@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luishiño Pericena · Cybersecurity Portfolio</title>
+<meta name="description" content="Portafolio de Luishiño Pericena Choque: ciberseguridad y seguridad de aplicaciones.">
+<style>
+:root{--bg:#fff;--panel:#f6f8fa;--border:#d0d7de;--text:#1f2328;--muted:#59636e;--accent:#0a6e70}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--panel:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#5ec4c0}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:960px;margin:0 auto;padding:16px}
+header img{width:100%;height:auto;display:block}
+nav{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--border)}
+nav a{font:600 14px ui-monospace,Consolas,monospace;padding:4px 12px;border:1px solid var(--border);border-radius:6px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h2{font-family:ui-monospace,Consolas,monospace;margin-top:48px;border-bottom:1px solid var(--border);scroll-margin-top:72px}
+h2::before{content:"$ ";color:var(--accent)}
+table{display:block;overflow-x:auto;border-collapse:collapse;max-width:100%}
+td,th{border:1px solid var(--border);padding:10px 14px;text-align:left;vertical-align:top}th{background:var(--panel)}
+footer{color:var(--muted);border-top:1px solid var(--border);margin-top:48px;font-size:14px}
+@media(max-width:640px){tr:has(h3) td{display:block;width:100%}}
+</style>
+</head>
+<body>
+<header>
+<picture><source media="(prefers-color-scheme: dark)" srcset="banner-dark.svg"><img src="banner-light.svg" alt="Portafolio de Luishiño Pericena Choque: ciberseguridad y seguridad de aplicaciones."></picture>
+<nav><a href="#about-me">About</a><a href="#featured-projects">Projects</a><a href="#professional-experience">Experience</a><a href="#ctf-achievements">Achievements</a><a href="#certifications-education">Certifications</a><a href="#community-leadership">Community</a><a href="#content-publications">Content</a></nav>
+</header>
+<main>
+<h2 id="about-me">About Me</h2>
+<p>Especialista en ciberseguridad con enfoque en <strong>seguridad defensiva, análisis de riesgos y gestión de vulnerabilidades</strong>. He trabajado en el seguimiento de controles SOX, análisis de impacto al negocio (BIA) y evidencias alineadas a NIST CSF en telecomunicaciones, además de pentesting web y móvil y prácticas DevSecOps. Estudio Ingeniería de Sistemas en la UAGRM y comparto lo que aprendo en comunidades tecnológicas.</p>
+<h2 id="areas-of-expertise">Areas of Expertise</h2>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Práctica y herramientas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Defensive Security &amp; SecOps</strong></td>
+<td>Análisis de eventos e incidentes, monitoreo, gestión de vulnerabilidades, Wireshark</td>
+</tr>
+<tr>
+<td><strong>Application, Web &amp; API Security</strong></td>
+<td>Pentesting web y API, Burp Suite, OWASP ZAP, SQLmap, Nikto, Nmap</td>
+</tr>
+<tr>
+<td><strong>Cloud Security</strong></td>
+<td>Google Cloud, AWS, hardening de Linux</td>
+</tr>
+<tr>
+<td><strong>DevSecOps</strong></td>
+<td>Docker, CI/CD, Git, GitHub, seguridad en desarrollo y despliegue</td>
+</tr>
+<tr>
+<td><strong>Information Security &amp; Risk</strong></td>
+<td>Controles SOX, NIST CSF, BIA, gestión de riesgos, auditoría y cumplimiento</td>
+</tr>
+<tr>
+<td><strong>Automation &amp; Development</strong></td>
+<td>Python, Bash, PowerShell, Selenium, JavaScript, TypeScript, PHP, C#/.NET, Flask, APIs REST</td>
+</tr>
+<tr>
+<td><strong>Blockchain &amp; Web3</strong></td>
+<td>Solidity, smart contracts, Ethereum, Arbitrum, Avalanche, Stellar</td>
+</tr>
+</tbody>
+</table>
+<h2 id="featured-projects">Featured Projects</h2>
+<table>
+<tbody><tr>
+<td width="50%" valign="top">
+<div class="markdown-heading"><h3 class="heading-element"><a href="https://github.com/Pericena/aws_builder/tree/HEAD/cloud_security_lab">AWS Cloud Security Lab</a></h3><a id="user-content-aws-cloud-security-lab" class="anchor" aria-label="Permalink: AWS Cloud Security Lab" href="#aws-cloud-security-lab"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Auditor de <strong>solo lectura</strong> para servidores Ubuntu/Debian y entornos AWS.</p>
+<p><strong>Problema:</strong> detectar configuraciones que requieren revisión y dejar evidencia verificable.</p>
+<p><strong>Stack:</strong> Python · Shell · AWS</p>
+<p><strong>Contribución:</strong> autor, único contribuidor del repositorio.</p>
+<p><a href="https://builder.aws.com/post/3K5rnbhwmJEiqg0trPPNp3Q90cG_p/ejercicio-semana-3-construyendo-mi-laboratorio-de-cloud-security-en-aws" rel="nofollow">Artículo</a> · <a href="https://youtube.com/shorts/OYOv5CxavpM" rel="nofollow">Video</a></p>
+</td>
+<td width="50%" valign="top">
+<div class="markdown-heading"><h3 class="heading-element"><a href="https://github.com/Pericena/PortScanner">PortScanner</a></h3><a id="user-content-portscanner" class="anchor" aria-label="Permalink: PortScanner" href="#portscanner"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Escaneo de puertos con análisis de resultados asistido por IA.</p>
+<p><strong>Problema:</strong> interpretar los hallazgos de Nmap y generar reportes desde una interfaz web.</p>
+<p><strong>Stack:</strong> Python · Flask · Nmap · OpenAI · Docker</p>
+<p><strong>Contribución:</strong> repositorio propio, con un segundo contribuidor.</p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<div class="markdown-heading"><h3 class="heading-element"><a href="https://github.com/Pericena/CiclopeClic">CiclopeClic</a></h3><a id="user-content-ciclopeclic" class="anchor" aria-label="Permalink: CiclopeClic" href="#ciclopeclic"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Herramienta de concienciación para simulaciones de phishing <strong>autorizadas</strong>.</p>
+<p><strong>Problema:</strong> entrenar a usuarios para reconocer enlaces engañosos.</p>
+<p><strong>Stack:</strong> Python · Flask · HTML</p>
+<p><strong>Contribución:</strong> autor, único contribuidor del repositorio.</p>
+<p><a href="https://lpericena.blogspot.com/2024/02/ciclopeclic-generador-de-enlaces-con-ia.html" rel="nofollow">Artículo</a></p>
+</td>
+<td width="50%" valign="top">
+<div class="markdown-heading"><h3 class="heading-element"><a href="https://github.com/Pericena/shoe_counter_ai">Shoe Counter AI</a></h3><a id="user-content-shoe-counter-ai" class="anchor" aria-label="Permalink: Shoe Counter AI" href="#shoe-counter-ai"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Gestión de una tienda de calzado con conteo por visión por computadora.</p>
+<p><strong>Problema:</strong> controlar el inventario y contar pares a partir de fotos, con revisión humana.</p>
+<p><strong>Stack:</strong> Python · Flask · PostgreSQL · YOLO/ONNX · Docker</p>
+<p><strong>Contribución:</strong> autor. Incluye sesión segura, hash scrypt, CSRF y bloqueo por intentos fallidos.</p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<div class="markdown-heading"><h3 class="heading-element"><a href="https://github.com/Pericena/AgroClimaDecide">AgroClima Santa Cruz</a></h3><a id="user-content-agroclima-santa-cruz" class="anchor" aria-label="Permalink: AgroClima Santa Cruz" href="#agroclima-santa-cruz"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Prototipo de apoyo a decisiones agroclimáticas para soja (Hackathon Regional 2026).</p>
+<p><strong>Problema:</strong> decidir cuándo sembrar, aplicar o cosechar.</p>
+<p><strong>Stack:</strong> TypeScript · React · FastAPI · Leaflet · Firebase</p>
+<p><strong>Contribución:</strong> autor, único contribuidor del repositorio.</p>
+<p><a href="https://pericena.github.io/AgroClimaDecide/" rel="nofollow">Demo</a></p>
+</td>
+<td width="50%" valign="top">
+<div class="markdown-heading"><h3 class="heading-element"><a href="https://github.com/Pericena/zero-width.io">zero-width.io</a></h3><a id="user-content-zero-widthio" class="anchor" aria-label="Permalink: zero-width.io" href="#zero-widthio"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Esteganografía con caracteres invisibles.</p>
+<p><strong>Problema:</strong> ocultar texto dentro de otro texto y entender cómo funciona esta técnica.</p>
+<p><strong>Stack:</strong> TypeScript · React · Tailwind CSS</p>
+<p><strong>Contribución:</strong> autor, único contribuidor del repositorio.</p>
+<p><a href="https://pericena.github.io/zero-width.io/public/" rel="nofollow">Demo</a></p>
+</td>
+</tr>
+</tbody></table>
+<details>
+<summary><b>Más proyectos web</b></summary>
+<table>
+<thead>
+<tr>
+<th>Proyecto</th>
+<th>Descripción</th>
+<th>Enlace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CriptoConferencia</td>
+<td>Plataforma para conferencias y charlas de blockchain</td>
+<td><a href="https://criptoconferencia.net/" rel="nofollow">Ver</a></td>
+</tr>
+<tr>
+<td>WTM Santa Cruz</td>
+<td>Sitio de WTM Santa Cruz con React y Tailwind</td>
+<td><a href="https://wtmsantacruz-135e0.web.app/" rel="nofollow">Ver</a></td>
+</tr>
+<tr>
+<td>NASA Space Apps SCZ</td>
+<td>Plataforma del hackathon NASA Space Apps 2025</td>
+<td><a href="https://spaceappssantacruz.web.app/" rel="nofollow">Ver</a></td>
+</tr>
+<tr>
+<td>TalentRise</td>
+<td>Búsqueda de talento en Web3</td>
+<td><a href="https://talentrise-io.vercel.app/talento" rel="nofollow">Ver</a></td>
+</tr>
+<tr>
+<td>Comet Coders</td>
+<td>Proyecto de realidad aumentada, NASA Space Apps Santa Cruz</td>
+<td><a href="https://small-talk-894ef.web.app/" rel="nofollow">Ver</a></td>
+</tr>
+<tr>
+<td>Ecotrash</td>
+<td>Monitoreo de residuos con Arduino, Python y Flask</td>
+<td><a href="https://github.com/Pericena/Ecotrash">Repositorio</a></td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2 id="professional-experience">Professional Experience</h2>
+<table>
+<thead>
+<tr>
+<th>Periodo</th>
+<th>Rol</th>
+<th>Trabajo realizado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2026</strong></td>
+<td>
+<strong>Pentesting Web</strong><br>BBConf · Proyecto temporal, remoto</td>
+<td>Evaluación de seguridad de una plataforma web, validación controlada de hallazgos y reporte técnico.</td>
+</tr>
+<tr>
+<td><strong>2026</strong></td>
+<td>
+<strong>Pentesting Web y Móvil</strong><br>Nexo · Proyecto temporal, híbrido</td>
+<td>Pruebas en aplicaciones y servicios expuestos, con recomendaciones de mitigación.</td>
+</tr>
+<tr>
+<td><strong>2025 – 2026</strong></td>
+<td>
+<strong>Seguridad de la Información</strong><br>Tigo Bolivia</td>
+<td>Seguimiento de más de 35 controles SOX, participación en 4 BIA, evidencias NIST CSF y automatización con Python, Bash y PowerShell.</td>
+</tr>
+<tr>
+<td><strong>2024 – 2025</strong></td>
+<td>
+<strong>DevOps / Security Engineer</strong><br>Ágora Soluciones S.A.</td>
+<td>Despliegues automatizados con Python, contenedores Docker en producción y prácticas DevSecOps.</td>
+</tr>
+<tr>
+<td><strong>2024</strong></td>
+<td>
+<strong>Frontend Developer</strong><br>Locoto S.A. · 6 meses, remoto</td>
+<td>Módulos web con Astro y Tailwind CSS a partir de diseños en Figma.</td>
+</tr>
+<tr>
+<td><strong>2022</strong></td>
+<td>
+<strong>Desarrollador Frontend</strong><br>AIESEC en Bolivia</td>
+<td>Interfaces web con PHP, Laravel y Bootstrap.</td>
+</tr>
+<tr>
+<td><strong>2016 – 2017</strong></td>
+<td>
+<strong>Web Developer</strong><br>Sinapsis Digital</td>
+<td>Desarrollo y administración de sitios WordPress.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ctf-achievements">CTF &amp; Achievements</h2>
+<table>
+<thead>
+<tr>
+<th>Año</th>
+<th>Resultado</th>
+<th>Competencia · Proyecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026</td>
+<td>🥇 Primer lugar</td>
+<td>Hack Royale: The Ultimate AI CTF</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>🥇 Primer lugar</td>
+<td>Buildathon Cursor Wallbit · agente de IA para criptomonedas</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>🥈 Segundo lugar</td>
+<td>Hackathon Ethereum Lima · OtterPot</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>🥉 Tercer lugar y bounty de Avalanche</td>
+<td>Hackathon Ethereum Bolivia · Zip-0</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>🥇 Primer lugar</td>
+<td>Hackathon UPB · VR Space Mission</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>🥉 Tercer lugar</td>
+<td>HackXperience UNIFRANZ · SysFusion</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>🥈 Segundo lugar</td>
+<td>Girl Power GP4Tech Hackathon · C-Safe, protección de datos personales</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>🥉 Tercer lugar</td>
+<td>IdentiHack Argentina · Ci-Vi, identidad digital en blockchain</td>
+</tr>
+</tbody>
+</table>
+<p>También participé en competencias Capture The Flag de AGETIC Bolivia (2021 – 2024).</p>
+<h2 id="certifications-education">Certifications &amp; Education</h2>
+<table>
+<thead>
+<tr>
+<th>Certificación o curso</th>
+<th>Emisor</th>
+<th>Año</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Cloud Cybersecurity Certificate</td>
+<td>Google</td>
+<td>2026</td>
+</tr>
+<tr>
+<td>Google SecOps Foundation</td>
+<td>Arki1</td>
+<td>2026</td>
+</tr>
+<tr>
+<td>Introduction to Security Principles in Cloud Computing</td>
+<td>Google</td>
+<td>2026</td>
+</tr>
+<tr>
+<td>Google Cloud Computing Foundations</td>
+<td>Google</td>
+<td>2026</td>
+</tr>
+<tr>
+<td>IA Ofensiva/Defensiva</td>
+<td>C1b3rWall</td>
+<td>2026</td>
+</tr>
+<tr>
+<td>Introducción a la Seguridad Cibernética</td>
+<td>Cisco Networking Academy</td>
+<td>2026</td>
+</tr>
+<tr>
+<td>Educador Certificado de Gemini</td>
+<td>Google for Education</td>
+<td>2026</td>
+</tr>
+<tr>
+<td>Cybersecurity Fundamentals</td>
+<td>IBM</td>
+<td>2025</td>
+</tr>
+<tr>
+<td>Autopsy Basics and Hands On Forensics</td>
+<td>BasisTech</td>
+<td>2022</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Educación</strong></p>
+<ul>
+<li>
+<strong>Licenciatura en Ingeniería de Sistemas</strong>, Universidad Autónoma Gabriel René Moreno (en curso). Formación en Ciberseguridad del Observatorio Tecnológico (en curso).</li>
+<li>
+<strong>Técnico</strong>, Instituto Técnico Domingo Savio (2021).</li>
+<li>
+<strong>Formación complementaria:</strong> Pentesting con Kali Linux 2.0, The Hacking Project (2015); redes y hardware, UAGRM (2016).</li>
+</ul>
+<h2 id="community-leadership">Community &amp; Leadership</h2>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Comunidad</th>
+<th>Periodo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fundador y coordinador</strong></td>
+<td>FICCTHack · ciberseguridad, pentesting y CTF</td>
+<td>2024 – actualidad</td>
+</tr>
+<tr>
+<td><strong>Local Lead</strong></td>
+<td>AWS Security User Group Bolivia · laboratorios y charlas</td>
+<td>2026</td>
+</tr>
+<tr>
+<td><strong>Local Lead</strong></td>
+<td>NASA Space Apps Challenge</td>
+<td>2024 – actualidad</td>
+</tr>
+<tr>
+<td><strong>Mentor</strong></td>
+<td>Nos Gusta La Ciencia · desarrollo web</td>
+<td>2021 – actualidad</td>
+</tr>
+<tr>
+<td><strong>Embajador</strong></td>
+<td>Avalanche Team1</td>
+<td>2026</td>
+</tr>
+<tr>
+<td><strong>Embajador</strong></td>
+<td>Stellar</td>
+<td>2026</td>
+</tr>
+<tr>
+<td>Desarrollador web</td>
+<td>GDG Santa Cruz</td>
+<td>2023 – 2026</td>
+</tr>
+<tr>
+<td>Voluntario</td>
+<td>Ethereum Bolivia</td>
+<td>2024 – 2026</td>
+</tr>
+<tr>
+<td>Voluntario</td>
+<td>Microsoft Group Santa Cruz</td>
+<td>2026</td>
+</tr>
+</tbody>
+</table>
+<h2 id="content-publications">Content &amp; Publications</h2>
+<p><strong><a href="https://builder.aws.com/community/@luishino" rel="nofollow">AWS Builder Center · @luishino</a></strong>: mi recorrido en el <a href="https://github.com/Pericena/aws_builder">Bootcamp Creadores de Contenido Tech LATAM 2026</a>.</p>
+<ul>
+<li><a href="https://builder.aws.com/post/3K5rnbhwmJEiqg0trPPNp3Q90cG_p/ejercicio-semana-3-construyendo-mi-laboratorio-de-cloud-security-en-aws" rel="nofollow">Construyendo mi laboratorio de Cloud Security</a></li>
+<li><a href="https://builder.aws.com/post/3K5muxpjM2yvvjJ1ixQuW3A4K2V_p/ejercicio-semana-2-tarea-1-mi-servidor-esta-seguro-primeros-pasos-de-cloud-security-en-aws" rel="nofollow">¿Mi servidor está seguro? Primeros pasos de Cloud Security</a></li>
+<li>
+<a href="https://builder.aws.com/post/3K5eRzsKaTmGqnrz9Z6ihMzSfvW_p/ejercicio-semana-1-de-mi-celular-a-produccion-con-aws" rel="nofollow">De mi celular a producción con AWS</a> · <a href="https://youtube.com/shorts/IGdl1ywo50U" rel="nofollow">video</a>
+</li>
+</ul>
+<p><strong><a href="https://lpericena.blogspot.com" rel="nofollow">Blog · lpericena.blogspot.com</a></strong></p>
+<ul>
+<li><a href="https://lpericena.blogspot.com/2026/09/de-cero-root-mi-primer-laboratorio-en.html" rel="nofollow">De cero a root: mi primer laboratorio en Hack The Box con Meow</a></li>
+<li><a href="https://lpericena.blogspot.com/2026/09/build-stellar-elite-construyendo-y.html" rel="nofollow">Construyendo y desplegando un RWA Launchpad en Stellar Testnet</a></li>
+<li><a href="https://lpericena.blogspot.com/2026/09/evento-buildathon-cursor-bolivia-2026.html" rel="nofollow">Evento Buildathon Cursor, Bolivia 2026</a></li>
+</ul>
+
+</main>
+<footer><a href="https://github.com/Pericena">GitHub</a> · <a href="https://www.linkedin.com/in/lpericena">LinkedIn</a> · <a href="https://lpericena.blogspot.com">Blog</a> · <a href="https://builder.aws.com/community/@luishino">AWS Builder</a> · <a href="https://twitter.com/Lpericena">X</a> · <a href="https://instagram.com/lpericena">Instagram</a> · <a href="https://facebook.com/100009309755063">Facebook</a></footer>
+</body>
+</html>

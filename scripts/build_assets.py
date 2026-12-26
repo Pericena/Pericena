@@ -1,4 +1,4 @@
-"""Genera los SVG del perfil (banner, neofetch e iconos) en assets/.
+"""Genera los SVG del perfil (banner, neofetch y grafico) en assets/.
 
 Uso:  python scripts/build_assets.py
 Solo usa la libreria estandar. Para cambiar textos o colores, edita este archivo.
@@ -119,42 +119,42 @@ def neofetch(c):
     return window(c, 1200, y + 34, "zsh — neofetch", label, body)
 
 
-# Iconos: un solo trazo, mismo estilo, legibles sobre fondo claro u oscuro
-ICONS = {
-    "github": ("GitHub", '<circle cx="5" cy="4" r="2.5"/><circle cx="5" cy="16" r="2.5"/>'
-                         '<circle cx="15" cy="6" r="2.5"/><path d="M5 6.5v7M15 8.5c0 4-6 3-9 6"/>'),
-    "linkedin": ("LinkedIn", '<rect x="1" y="1" width="18" height="18" rx="3"/>'
-                             '<path d="M6 9v6M6 5.5v.5M10 15V9M10 11.5c1-3 5-3 5 0V15"/>'),
-    "blog": ("Blog", '<path d="M3 3c8 0 14 6 14 14M3 9c5 0 8 3 8 8"/><circle cx="4" cy="16" r="1.5"/>'),
-    "aws-builder": ("AWS Builder", '<path d="M5 16a4 4 0 010-8 6 6 0 0111.500 1.500A3.300 3.300 0 0115.500 16z"/>'),
-    "x": ("X", '<path d="M3 3l14 14M17 3L3 17"/>'),
-    "instagram": ("Instagram", '<rect x="1.500" y="1.500" width="17" height="17" rx="5"/>'
-                               '<circle cx="10" cy="10" r="4"/><path d="M14.800 5.200v.100"/>'),
-    "facebook": ("Facebook", '<circle cx="10" cy="10" r="9"/><path d="M13 5.500h-1c-1.500 0-2 1-2 2.500v11M7 11h5.500"/>'),
-}
+# Datos del grafico: repos publicos propios (sin forks) a diciembre 2026, y reconocimientos del CV
+LANGUAGES = [("HTML", 16), ("Python", 13), ("Shell", 9), ("VBScript", 8), ("JavaScript", 7),
+             ("CSS", 6), ("C++", 4), ("TypeScript", 3), ("Otros", 21)]
+AWARDS = [("2021", 2), ("2023", 2), ("2026", 4)]
 
 
-def icon(label, glyph):
-    width = int(52 + len(label) * 9.2)
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="36" viewBox="0 0 {width} 36" '
-        f'role="img" aria-label="{label}" font-family="{FONT}"><title>{label}</title>'
-        f'<rect x=".75" y=".75" width="{width - 1.5}" height="34.5" rx="7" fill="none" '
-        f'stroke="#6E7781" stroke-width="1.5"/>'
-        f'<g transform="translate(12 8)" fill="none" stroke="#2F8F8B" stroke-width="1.8" '
-        f'stroke-linecap="round" stroke-linejoin="round">{glyph}</g>'
-        f'<text x="40" y="23" fill="#6E7781" font-size="14" font-weight="700" '
-        f'textLength="{width - 52}" lengthAdjust="spacingAndGlyphs">{label}</text></svg>\n'
-    )
+def stats(c):
+    body = text(36, 96, "Repositorios por lenguaje principal", c["text"], 22, 700)
+    for i, (name, count) in enumerate(LANGUAGES):
+        y = 134 + i * 30
+        body += text(36, y, name, c["muted"], 18)
+        body += f'<rect x="180" y="{y - 14}" width="{count * 18}" height="16" rx="3" fill="{c["accent"]}"/>'
+        body += text(190 + count * 18, y, str(count), c["text"], 17)
+
+    body += f'<path d="M720 78V390" stroke="{c["border"]}"/>'
+    body += text(756, 96, "Reconocimientos por año", c["text"], 22, 700)
+    for i, (year, count) in enumerate(AWARDS):
+        x = 796 + i * 120
+        height = count * 55
+        body += f'<rect x="{x}" y="{352 - height}" width="64" height="{height}" rx="4" fill="{c["status"]}"/>'
+        body += text(x + 32, 340 - height, str(count), c["text"], 20, 700, 'text-anchor="middle"')
+        body += text(x + 32, 382, year, c["muted"], 18, extra='text-anchor="middle"')
+    body += f'<path d="M756 352H1164" stroke="{c["border"]}"/>'
+
+    label = ("Repositorios por lenguaje: " + ", ".join(f"{n} {v}" for n, v in LANGUAGES)
+             + ". Reconocimientos por año: " + ", ".join(f"{y}: {v}" for y, v in AWARDS))
+    return window(c, 1200, 408, "pericena@github: ~/stats", label, body)
 
 
 def main():
-    (ASSETS / "icons").mkdir(parents=True, exist_ok=True)
     for theme, colors in THEMES.items():
-        (ASSETS / f"banner-{theme}.svg").write_text(banner(colors), encoding="utf-8")
-        (ASSETS / f"neofetch-{theme}.svg").write_text(neofetch(colors), encoding="utf-8")
-    for name, (label, glyph) in ICONS.items():
-        (ASSETS / "icons" / f"{name}.svg").write_text(icon(label, glyph), encoding="utf-8")
+        for name, draw in (("banner", banner), ("neofetch", neofetch), ("stats", stats)):
+            (ASSETS / f"{name}-{theme}.svg").write_text(draw(colors), encoding="utf-8")
+        docs = ASSETS.parent / "docs"
+        if docs.is_dir():  # la web usa su propia copia del banner
+            (docs / f"banner-{theme}.svg").write_text(banner(colors), encoding="utf-8")
 
 
 if __name__ == "__main__":
